@@ -1223,6 +1223,788 @@
         "com.apple.iokit.IOAVFamily": 1,
         "com.apple.iokit.IOHDCPFamily": 1
       }
+    },
+    {
+      "original": "0xfffffe000b7195a8",
+      "native_symbol": "_vnop_strategy_desc",
+      "reference_original": "0xfffffe000b8915a8",
+      "clients": {
+        "com.apple.filesystems.apfs": 5
+      },
+      "vnode_layout": {
+        "name": "vnop_strategy",
+        "scalar_bytes": "0000000000000000ffffffffffffffffffffffffffffffffffffffff0000000000000000",
+        "argument_offsets": []
+      },
+      "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and BSDKernel.exports agree."
+    },
+    {
+      "original": "0xfffffe000b719628",
+      "native_symbol": "_vnop_bwrite_desc",
+      "reference_original": "0xfffffe000b891628",
+      "clients": {
+        "com.apple.filesystems.apfs": 3
+      },
+      "vnode_layout": {
+        "name": "vnop_bwrite",
+        "scalar_bytes": "0000000000000000ffffffffffffffffffffffffffffffffffffffff0000000000000000",
+        "argument_offsets": []
+      },
+      "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and BSDKernel.exports agree."
+    },
+    {
+      "original": "0xfffffe000b720c90",
+      "native_symbol": "_vnop_lookup_desc",
+      "reference_original": "0xfffffe000b898c90",
+      "clients": {
+        "com.apple.filesystems.apfs": 4
+      },
+      "vnode_layout": {
+        "name": "vnop_lookup",
+        "scalar_bytes": "000000000000000010000000ffffffffffffffff18000000200000000000000000000000",
+        "argument_offsets": [
+          8
+        ]
+      },
+      "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and BSDKernel.exports agree."
+    },
+    {
+      "original": "0xfffffe000b720b90",
+      "native_symbol": "_vnop_open_desc",
+      "reference_original": "0xfffffe000b898b90",
+      "clients": {
+        "com.apple.filesystems.apfs": 6
+      },
+      "vnode_layout": {
+        "name": "vnop_open",
+        "scalar_bytes": "0000000000000000ffffffffffffffffffffffffffffffff180000000000000000000000",
+        "argument_offsets": [
+          8
+        ]
+      },
+      "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and BSDKernel.exports agree."
+    },
+    {
+      "original": "0xfffffe000b718c30",
+      "native_symbol": "_vnop_compound_open_desc",
+      "reference_original": "0xfffffe000b890c30",
+      "clients": {
+        "com.apple.filesystems.apfs": 1
+      },
+      "vnode_layout": {
+        "name": "vnop_compound_open",
+        "scalar_bytes": "000000000100000010000000ffffffffffffffff20000000400000000000000000000000",
+        "argument_offsets": [
+          8
+        ]
+      },
+      "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and Private.exports agree."
+    },
+    {
+      "original": "0xfffffe000b720bd0",
+      "native_symbol": "_vnop_close_desc",
+      "reference_original": "0xfffffe000b898bd0",
+      "clients": {
+        "com.apple.filesystems.apfs": 6
+      },
+      "vnode_layout": {
+        "name": "vnop_close",
+        "scalar_bytes": "0000000000000000ffffffffffffffffffffffffffffffff180000000000000000000000",
+        "argument_offsets": [
+          8
+        ]
+      },
+      "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and BSDKernel.exports agree."
+    },
+    {
+      "original": "0xfffffe000b720b50",
+      "native_symbol": "_vnop_getattr_desc",
+      "reference_original": "0xfffffe000b898b50",
+      "clients": {
+        "com.apple.filesystems.apfs": 5
+      },
+      "vnode_layout": {
+        "name": "vnop_getattr",
+        "scalar_bytes": "0000000000000000ffffffffffffffffffffffffffffffff180000000000000000000000",
+        "argument_offsets": [
+          8
+        ]
+      },
+      "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and BSDKernel.exports agree."
+    },
+    {
+      "original": "0xfffffe000b720ed0",
+      "native_symbol": "_vnop_read_desc",
+      "reference_original": "0xfffffe000b898ed0",
+      "clients": {
+        "com.apple.filesystems.apfs": 6
+      },
+      "vnode_layout": {
+        "name": "vnop_read",
+        "scalar_bytes": "0000000000000000ffffffffffffffffffffffffffffffff200000000000000000000000",
+        "argument_offsets": [
+          8
+        ]
+      },
+      "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and BSDKernel.exports agree."
+    },
+    {
+      "original": "0xfffffe000b719368",
+      "native_symbol": "_vnop_ioctl_desc",
+      "reference_original": "0xfffffe000b891368",
+      "clients": {
+        "com.apple.filesystems.apfs": 6
+      },
+      "vnode_layout": {
+        "name": "vnop_ioctl",
+        "scalar_bytes": "0000000000000000ffffffffffffffffffffffffffffffff280000000000000000000000",
+        "argument_offsets": [
+          8
+        ]
+      },
+      "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and BSDKernel.exports agree."
+    },
+    {
+      "original": "0xfffffe000b7193a8",
+      "native_symbol": "_vnop_select_desc",
+      "reference_original": "0xfffffe000b8913a8",
+      "clients": {
+        "com.apple.filesystems.apfs": 5
+      },
+      "vnode_layout": {
+        "name": "vnop_select",
+        "scalar_bytes": "0000000000000000ffffffffffffffffffffffffffffffff200000000000000000000000",
+        "argument_offsets": [
+          8
+        ]
+      },
+      "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and BSDKernel.exports agree."
+    },
+    {
+      "original": "0xfffffe000b718c70",
+      "native_symbol": "_vnop_exchange_desc",
+      "reference_original": "0xfffffe000b890c70",
+      "clients": {
+        "com.apple.filesystems.apfs": 2
+      },
+      "vnode_layout": {
+        "name": "vnop_exchange",
+        "scalar_bytes": "0000000000000000ffffffffffffffffffffffffffffffff200000000000000000000000",
+        "argument_offsets": [
+          8,
+          16
+        ]
+      },
+      "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and BSDKernel.exports agree."
+    },
+    {
+      "original": "0xfffffe000b7193e8",
+      "native_symbol": "_vnop_revoke_desc",
+      "reference_original": "0xfffffe000b8913e8",
+      "clients": {
+        "com.apple.filesystems.apfs": 1
+      },
+      "vnode_layout": {
+        "name": "vnop_revoke",
+        "scalar_bytes": "0000000000000000ffffffffffffffffffffffffffffffffffffffff0000000000000000",
+        "argument_offsets": [
+          8
+        ]
+      },
+      "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and BSDKernel.exports agree."
+    },
+    {
+      "original": "0xfffffe000b718cb0",
+      "native_symbol": "_vnop_mmap_check_desc",
+      "reference_original": "0xfffffe000b890cb0",
+      "clients": {
+        "com.apple.filesystems.apfs": 2
+      },
+      "vnode_layout": {
+        "name": "vnop_mmap_check",
+        "scalar_bytes": "0000000000000000ffffffffffffffffffffffffffffffffffffffff0000000000000000",
+        "argument_offsets": [
+          8
+        ]
+      },
+      "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and BSDKernel.exports agree."
+    },
+    {
+      "original": "0xfffffe000b720dd0",
+      "native_symbol": "_vnop_mmap_desc",
+      "reference_original": "0xfffffe000b898dd0",
+      "clients": {
+        "com.apple.filesystems.apfs": 5
+      },
+      "vnode_layout": {
+        "name": "vnop_mmap",
+        "scalar_bytes": "0000000000000000ffffffffffffffffffffffffffffffffffffffff0000000000000000",
+        "argument_offsets": [
+          8
+        ]
+      },
+      "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and BSDKernel.exports agree."
+    },
+    {
+      "original": "0xfffffe000b720e10",
+      "native_symbol": "_vnop_mnomap_desc",
+      "reference_original": "0xfffffe000b898e10",
+      "clients": {
+        "com.apple.filesystems.apfs": 4
+      },
+      "vnode_layout": {
+        "name": "vnop_mnomap",
+        "scalar_bytes": "0000000000000000ffffffffffffffffffffffffffffffffffffffff0000000000000000",
+        "argument_offsets": [
+          8
+        ]
+      },
+      "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and BSDKernel.exports agree."
+    },
+    {
+      "original": "0xfffffe000b720d90",
+      "native_symbol": "_vnop_fsync_desc",
+      "reference_original": "0xfffffe000b898d90",
+      "clients": {
+        "com.apple.filesystems.apfs": 5
+      },
+      "vnode_layout": {
+        "name": "vnop_fsync",
+        "scalar_bytes": "0000000000000000ffffffffffffffffffffffffffffffff180000000000000000000000",
+        "argument_offsets": [
+          8
+        ]
+      },
+      "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and BSDKernel.exports agree."
+    },
+    {
+      "original": "0xfffffe000b719428",
+      "native_symbol": "_vnop_remove_desc",
+      "reference_original": "0xfffffe000b891428",
+      "clients": {
+        "com.apple.filesystems.apfs": 4
+      },
+      "vnode_layout": {
+        "name": "vnop_remove",
+        "scalar_bytes": "0000000003000000ffffffffffffffffffffffff18000000280000000000000000000000",
+        "argument_offsets": [
+          8,
+          16
+        ]
+      },
+      "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and BSDKernel.exports agree."
+    },
+    {
+      "original": "0xfffffe000b718cf0",
+      "native_symbol": "_vnop_compound_remove_desc",
+      "reference_original": "0xfffffe000b890cf0",
+      "clients": {
+        "com.apple.filesystems.apfs": 1
+      },
+      "vnode_layout": {
+        "name": "vnop_compound_remove",
+        "scalar_bytes": "000000000000000010000000ffffffffffffffff18000000280000000000000000000000",
+        "argument_offsets": [
+          8,
+          16
+        ]
+      },
+      "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and Private.exports agree."
+    },
+    {
+      "original": "0xfffffe000b719468",
+      "native_symbol": "_vnop_link_desc",
+      "reference_original": "0xfffffe000b891468",
+      "clients": {
+        "com.apple.filesystems.apfs": 3
+      },
+      "vnode_layout": {
+        "name": "vnop_link",
+        "scalar_bytes": "0000000002000000ffffffffffffffffffffffff18000000200000000000000000000000",
+        "argument_offsets": [
+          8,
+          16
+        ]
+      },
+      "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and BSDKernel.exports agree."
+    },
+    {
+      "original": "0xfffffe000b7194a8",
+      "native_symbol": "_vnop_rename_desc",
+      "reference_original": "0xfffffe000b8914a8",
+      "clients": {
+        "com.apple.filesystems.apfs": 4
+      },
+      "vnode_layout": {
+        "name": "vnop_rename",
+        "scalar_bytes": "000000000f000000ffffffffffffffffffffffff18000000380000000000000000000000",
+        "argument_offsets": [
+          8,
+          16,
+          32,
+          40
+        ]
+      },
+      "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and BSDKernel.exports agree."
+    },
+    {
+      "original": "0xfffffe000b718d30",
+      "native_symbol": "_vnop_renamex_desc",
+      "reference_original": "0xfffffe000b890d30",
+      "clients": {
+        "com.apple.filesystems.apfs": 1
+      },
+      "vnode_layout": {
+        "name": "vnop_renamex",
+        "scalar_bytes": "000000000f000000ffffffffffffffffffffffff18000000480000000000000000000000",
+        "argument_offsets": [
+          8,
+          16,
+          32,
+          40
+        ]
+      },
+      "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and BSDKernel.exports agree."
+    },
+    {
+      "original": "0xfffffe000b718d70",
+      "native_symbol": "_vnop_compound_rename_desc",
+      "reference_original": "0xfffffe000b890d70",
+      "clients": {
+        "com.apple.filesystems.apfs": 1
+      },
+      "vnode_layout": {
+        "name": "vnop_compound_rename",
+        "scalar_bytes": "000000000f000000ffffffffffffffffffffffff18000000500000000000000000000000",
+        "argument_offsets": [
+          8,
+          16,
+          40,
+          48
+        ]
+      },
+      "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and Private.exports agree."
+    },
+    {
+      "original": "0xfffffe000b718db0",
+      "native_symbol": "_vnop_compound_mkdir_desc",
+      "reference_original": "0xfffffe000b890db0",
+      "clients": {
+        "com.apple.filesystems.apfs": 1
+      },
+      "vnode_layout": {
+        "name": "vnop_compound_mkdir",
+        "scalar_bytes": "000000000100000010000000ffffffffffffffff18000000300000000000000000000000",
+        "argument_offsets": [
+          8
+        ]
+      },
+      "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and Private.exports agree."
+    },
+    {
+      "original": "0xfffffe000b719528",
+      "native_symbol": "_vnop_rmdir_desc",
+      "reference_original": "0xfffffe000b891528",
+      "clients": {
+        "com.apple.filesystems.apfs": 3
+      },
+      "vnode_layout": {
+        "name": "vnop_rmdir",
+        "scalar_bytes": "0000000003000000ffffffffffffffffffffffff18000000200000000000000000000000",
+        "argument_offsets": [
+          8,
+          16
+        ]
+      },
+      "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and BSDKernel.exports agree."
+    },
+    {
+      "original": "0xfffffe000b718df0",
+      "native_symbol": "_vnop_compound_rmdir_desc",
+      "reference_original": "0xfffffe000b890df0",
+      "clients": {
+        "com.apple.filesystems.apfs": 1
+      },
+      "vnode_layout": {
+        "name": "vnop_compound_rmdir",
+        "scalar_bytes": "0000000003000000ffffffffffffffffffffffff18000000300000000000000000000000",
+        "argument_offsets": [
+          8,
+          16
+        ]
+      },
+      "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and Private.exports agree."
+    },
+    {
+      "original": "0xfffffe000b719568",
+      "native_symbol": "_vnop_symlink_desc",
+      "reference_original": "0xfffffe000b891568",
+      "clients": {
+        "com.apple.filesystems.apfs": 3
+      },
+      "vnode_layout": {
+        "name": "vnop_symlink",
+        "scalar_bytes": "000000000102000010000000ffffffffffffffff18000000300000000000000000000000",
+        "argument_offsets": [
+          8
+        ]
+      },
+      "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and BSDKernel.exports agree."
+    },
+    {
+      "original": "0xfffffe000b720cd0",
+      "native_symbol": "_vnop_readdir_desc",
+      "reference_original": "0xfffffe000b898cd0",
+      "clients": {
+        "com.apple.filesystems.apfs": 4
+      },
+      "vnode_layout": {
+        "name": "vnop_readdir",
+        "scalar_bytes": "0000000000000000ffffffffffffffffffffffffffffffff300000000000000000000000",
+        "argument_offsets": [
+          8
+        ]
+      },
+      "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and BSDKernel.exports agree."
+    },
+    {
+      "original": "0xfffffe000b718e30",
+      "native_symbol": "_vnop_readdirattr_desc",
+      "reference_original": "0xfffffe000b890e30",
+      "clients": {
+        "com.apple.filesystems.apfs": 2
+      },
+      "vnode_layout": {
+        "name": "vnop_readdirattr",
+        "scalar_bytes": "0000000000000000ffffffffffffffffffffffffffffffff400000000000000000000000",
+        "argument_offsets": [
+          8
+        ]
+      },
+      "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and BSDKernel.exports agree."
+    },
+    {
+      "original": "0xfffffe000b718e70",
+      "native_symbol": "_vnop_getattrlistbulk_desc",
+      "reference_original": "0xfffffe000b890e70",
+      "clients": {
+        "com.apple.filesystems.apfs": 2
+      },
+      "vnode_layout": {
+        "name": "vnop_getattrlistbulk",
+        "scalar_bytes": "0000000000000000ffffffffffffffffffffffffffffffff480000000000000000000000",
+        "argument_offsets": [
+          8
+        ]
+      },
+      "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and BSDKernel.exports agree."
+    },
+    {
+      "original": "0xfffffe000b720d10",
+      "native_symbol": "_vnop_readlink_desc",
+      "reference_original": "0xfffffe000b898d10",
+      "clients": {
+        "com.apple.filesystems.apfs": 3
+      },
+      "vnode_layout": {
+        "name": "vnop_readlink",
+        "scalar_bytes": "0000000000000000ffffffffffffffffffffffffffffffff180000000000000000000000",
+        "argument_offsets": [
+          8
+        ]
+      },
+      "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and BSDKernel.exports agree."
+    },
+    {
+      "original": "0xfffffe000b720c10",
+      "native_symbol": "_vnop_inactive_desc",
+      "reference_original": "0xfffffe000b898c10",
+      "clients": {
+        "com.apple.filesystems.apfs": 6
+      },
+      "vnode_layout": {
+        "name": "vnop_inactive",
+        "scalar_bytes": "0000000000000000ffffffffffffffffffffffffffffffff100000000000000000000000",
+        "argument_offsets": [
+          8
+        ]
+      },
+      "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and BSDKernel.exports agree."
+    },
+    {
+      "original": "0xfffffe000b720c50",
+      "native_symbol": "_vnop_reclaim_desc",
+      "reference_original": "0xfffffe000b898c50",
+      "clients": {
+        "com.apple.filesystems.apfs": 6
+      },
+      "vnode_layout": {
+        "name": "vnop_reclaim",
+        "scalar_bytes": "0000000000000000ffffffffffffffffffffffffffffffff100000000000000000000000",
+        "argument_offsets": [
+          8
+        ]
+      },
+      "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and BSDKernel.exports agree."
+    },
+    {
+      "original": "0xfffffe000b720d50",
+      "native_symbol": "_vnop_pathconf_desc",
+      "reference_original": "0xfffffe000b898d50",
+      "clients": {
+        "com.apple.filesystems.apfs": 5
+      },
+      "vnode_layout": {
+        "name": "vnop_pathconf",
+        "scalar_bytes": "0000000000000000ffffffffffffffffffffffffffffffff200000000000000000000000",
+        "argument_offsets": [
+          8
+        ]
+      },
+      "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and BSDKernel.exports agree."
+    },
+    {
+      "original": "0xfffffe000b7195e8",
+      "native_symbol": "_vnop_advlock_desc",
+      "reference_original": "0xfffffe000b8915e8",
+      "clients": {
+        "com.apple.filesystems.apfs": 3
+      },
+      "vnode_layout": {
+        "name": "vnop_advlock",
+        "scalar_bytes": "0000000000000000ffffffffffffffffffffffffffffffff300000000000000000000000",
+        "argument_offsets": [
+          8
+        ]
+      },
+      "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and BSDKernel.exports agree."
+    },
+    {
+      "original": "0xfffffe000b718eb0",
+      "native_symbol": "_vnop_allocate_desc",
+      "reference_original": "0xfffffe000b890eb0",
+      "clients": {
+        "com.apple.filesystems.apfs": 3
+      },
+      "vnode_layout": {
+        "name": "vnop_allocate",
+        "scalar_bytes": "0000000000000000ffffffffffffffffffffffffffffffff300000000000000000000000",
+        "argument_offsets": [
+          8
+        ]
+      },
+      "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and BSDKernel.exports agree."
+    },
+    {
+      "original": "0xfffffe000b720e90",
+      "native_symbol": "_vnop_pagein_desc",
+      "reference_original": "0xfffffe000b898e90",
+      "clients": {
+        "com.apple.filesystems.apfs": 5
+      },
+      "vnode_layout": {
+        "name": "vnop_pagein",
+        "scalar_bytes": "0000000000000000ffffffffffffffffffffffffffffffff380000000000000000000000",
+        "argument_offsets": [
+          8
+        ]
+      },
+      "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and BSDKernel.exports agree."
+    },
+    {
+      "original": "0xfffffe000b719668",
+      "native_symbol": "_vnop_pageout_desc",
+      "reference_original": "0xfffffe000b891668",
+      "clients": {
+        "com.apple.filesystems.apfs": 5
+      },
+      "vnode_layout": {
+        "name": "vnop_pageout",
+        "scalar_bytes": "0000000000000000ffffffffffffffffffffffffffffffff380000000000000000000000",
+        "argument_offsets": [
+          8
+        ]
+      },
+      "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and BSDKernel.exports agree."
+    },
+    {
+      "original": "0xfffffe000b718900",
+      "native_symbol": "_vnop_searchfs_desc",
+      "reference_original": "0xfffffe000b890900",
+      "clients": {
+        "com.apple.filesystems.apfs": 1
+      },
+      "vnode_layout": {
+        "name": "vnop_searchfs",
+        "scalar_bytes": "0000000000000000ffffffffffffffffffffffffffffffffffffffff0000000000000000",
+        "argument_offsets": [
+          8
+        ]
+      },
+      "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and BSDKernel.exports agree."
+    },
+    {
+      "original": "0xfffffe000b7196a8",
+      "native_symbol": "_vnop_copyfile_desc",
+      "reference_original": "0xfffffe000b8916a8",
+      "clients": {
+        "com.apple.filesystems.apfs": 1
+      },
+      "vnode_layout": {
+        "name": "vnop_copyfile",
+        "scalar_bytes": "0000000007000000ffffffffffffffffffffffff20000000ffffffff0000000000000000",
+        "argument_offsets": [
+          8,
+          16,
+          24
+        ]
+      },
+      "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and BSDKernel.exports agree."
+    },
+    {
+      "original": "0xfffffe000b718ef0",
+      "native_symbol": "_vnop_clonefile_desc",
+      "reference_original": "0xfffffe000b890ef0",
+      "clients": {
+        "com.apple.filesystems.apfs": 1
+      },
+      "vnode_layout": {
+        "name": "vnop_clonefile",
+        "scalar_bytes": "000000000302000018000000ffffffffffffffff20000000380000000000000000000000",
+        "argument_offsets": [
+          8,
+          16
+        ]
+      },
+      "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and BSDKernel.exports agree."
+    },
+    {
+      "original": "0xfffffe000b720e50",
+      "native_symbol": "_vnop_getxattr_desc",
+      "reference_original": "0xfffffe000b898e50",
+      "clients": {
+        "com.apple.filesystems.apfs": 5
+      },
+      "vnode_layout": {
+        "name": "vnop_getxattr",
+        "scalar_bytes": "0000000000000000ffffffffffffffffffffffffffffffff300000000000000000000000",
+        "argument_offsets": [
+          8
+        ]
+      },
+      "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and BSDKernel.exports agree."
+    },
+    {
+      "original": "0xfffffe000b718f30",
+      "native_symbol": "_vnop_setxattr_desc",
+      "reference_original": "0xfffffe000b890f30",
+      "clients": {
+        "com.apple.filesystems.apfs": 4
+      },
+      "vnode_layout": {
+        "name": "vnop_setxattr",
+        "scalar_bytes": "0000000000000000ffffffffffffffffffffffffffffffff280000000000000000000000",
+        "argument_offsets": [
+          8
+        ]
+      },
+      "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and BSDKernel.exports agree."
+    },
+    {
+      "original": "0xfffffe000b718f70",
+      "native_symbol": "_vnop_removexattr_desc",
+      "reference_original": "0xfffffe000b890f70",
+      "clients": {
+        "com.apple.filesystems.apfs": 3
+      },
+      "vnode_layout": {
+        "name": "vnop_removexattr",
+        "scalar_bytes": "0000000000000000ffffffffffffffffffffffffffffffff200000000000000000000000",
+        "argument_offsets": [
+          8
+        ]
+      },
+      "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and BSDKernel.exports agree."
+    },
+    {
+      "original": "0xfffffe000b720f10",
+      "native_symbol": "_vnop_listxattr_desc",
+      "reference_original": "0xfffffe000b898f10",
+      "clients": {
+        "com.apple.filesystems.apfs": 4
+      },
+      "vnode_layout": {
+        "name": "vnop_listxattr",
+        "scalar_bytes": "0000000000000000ffffffffffffffffffffffffffffffff280000000000000000000000",
+        "argument_offsets": [
+          8
+        ]
+      },
+      "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and BSDKernel.exports agree."
+    },
+    {
+      "original": "0xfffffe000b7196e8",
+      "native_symbol": "_vnop_blktooff_desc",
+      "reference_original": "0xfffffe000b8916e8",
+      "clients": {
+        "com.apple.filesystems.apfs": 5
+      },
+      "vnode_layout": {
+        "name": "vnop_blktooff",
+        "scalar_bytes": "0000000000000000ffffffffffffffffffffffffffffffffffffffff0000000000000000",
+        "argument_offsets": [
+          8
+        ]
+      },
+      "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and BSDKernel.exports agree."
+    },
+    {
+      "original": "0xfffffe000b719728",
+      "native_symbol": "_vnop_offtoblk_desc",
+      "reference_original": "0xfffffe000b891728",
+      "clients": {
+        "com.apple.filesystems.apfs": 5
+      },
+      "vnode_layout": {
+        "name": "vnop_offtoblk",
+        "scalar_bytes": "0000000000000000ffffffffffffffffffffffffffffffffffffffff0000000000000000",
+        "argument_offsets": [
+          8
+        ]
+      },
+      "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and BSDKernel.exports agree."
+    },
+    {
+      "original": "0xfffffe000b719768",
+      "native_symbol": "_vnop_blockmap_desc",
+      "reference_original": "0xfffffe000b891768",
+      "clients": {
+        "com.apple.filesystems.apfs": 5
+      },
+      "vnode_layout": {
+        "name": "vnop_blockmap",
+        "scalar_bytes": "0000000000000000ffffffffffffffffffffffffffffffffffffffff0000000000000000",
+        "argument_offsets": [
+          8
+        ]
+      },
+      "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and BSDKernel.exports agree."
+    },
+    {
+      "original": "0xfffffe000b718fb0",
+      "native_symbol": "_vnop_verify_desc",
+      "reference_original": "0xfffffe000b890fb0",
+      "clients": {
+        "com.apple.filesystems.apfs": 1
+      },
+      "vnode_layout": {
+        "name": "vnop_verify",
+        "scalar_bytes": "0000000000000000ffffffffffffffffffffffffffffffff400000000000000000000000",
+        "argument_offsets": [
+          8
+        ]
+      },
+      "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and Private.exports agree."
     }
   ]
 }

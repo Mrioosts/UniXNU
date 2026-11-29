@@ -24,6 +24,7 @@ jobs:
             /fuxi-kernel-inputs.zip
             /.github/scripts/check-fuxi-crypto.py
             /.github/scripts/report-reviewed.py
+            /.github/scripts/check-vnode-layout.py
             /.github/fuxi/fileset-fuxi-24A446-symbols.json
           sparse-checkout-cone-mode: false
           persist-credentials: false
@@ -71,6 +72,7 @@ jobs:
           set -euo pipefail
           install -m 0644 ../inputs/.github/fuxi/fileset-fuxi-24A446-symbols.json kits/XnuPrelink/fixtures/
           cmp ../inputs/.github/fuxi/fileset-fuxi-24A446-symbols.json "out/fuxi/$PROFILE/fuxi/tree/kits/XnuPrelink/fixtures/fileset-fuxi-24A446-symbols.json"
+          python3 ../inputs/.github/scripts/check-vnode-layout.py
           ./unixnu prelink -D "$UNIXNU_DEVICE" 2>&1 | tee ../results/prelink-driver.log
           python3 ../inputs/.github/scripts/check-fuxi-crypto.py fileset
       - name: Count reviewed pairs and outstanding references
