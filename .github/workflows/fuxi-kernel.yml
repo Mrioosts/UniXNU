@@ -24,6 +24,7 @@ jobs:
             /fuxi-kernel-inputs.zip
             /.github/scripts/check-fuxi-crypto.py
             /.github/scripts/report-reviewed.py
+            /.github/scripts/compare-release.py
             /.github/scripts/check-vnode-layout.py
             /.github/fuxi/fileset-fuxi-24A446-symbols.json
           sparse-checkout-cone-mode: false
@@ -65,6 +66,7 @@ jobs:
           cp "out/fuxi/$PROFILE/fuxi/kernel/kernel.json" ../results/native.json
           python3 ../inputs/.github/scripts/check-fuxi-crypto.py native
       - name: Strict prelink against the iPhone 17 kernelcache
+        id: strict
         working-directory: core
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -81,6 +83,17 @@ jobs:
         run: |
           if [[ -f "out/fuxi/$PROFILE/fuxi/kernel/kernel.map.json" ]]; then
             python3 ../inputs/.github/scripts/report-reviewed.py
+          fi
+      - name: Compare unresolved bindings with the RELEASE reference
+        if: ${{ !cancelled() && steps.strict.outcome == 'failure' }}
+        working-directory: core
+        run: |
+          set -euo pipefail
+          if ! python3 ../inputs/.github/scripts/compare-release.py 2>&1 | tee ../results/release-driver.log; then
+            for log in out/fuxi/"$PROFILE"/fuxi/tree/build/xnu/fileset-reference/lto-*/lto-build.log; do
+              if [[ -f "$log" ]]; then tail -n 160 "$log" >> ../results/release-driver.log; fi
+            done
+            exit 1
           fi
       - name: Gather build logs and mapping result
         if: always()
