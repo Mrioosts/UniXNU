@@ -23,6 +23,8 @@ jobs:
           sparse-checkout: |
             /fuxi-kernel-inputs.zip
             /.github/scripts/check-fuxi-crypto.py
+            /.github/scripts/report-reviewed.py
+            /.github/fuxi/fileset-fuxi-24A446-symbols.json
           sparse-checkout-cone-mode: false
           persist-credentials: false
       - name: Check out the tested UniXNU revision
@@ -67,8 +69,17 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
+          install -m 0644 ../inputs/.github/fuxi/fileset-fuxi-24A446-symbols.json kits/XnuPrelink/fixtures/
+          cmp ../inputs/.github/fuxi/fileset-fuxi-24A446-symbols.json "out/fuxi/$PROFILE/fuxi/tree/kits/XnuPrelink/fixtures/fileset-fuxi-24A446-symbols.json"
           ./unixnu prelink -D "$UNIXNU_DEVICE" 2>&1 | tee ../results/prelink-driver.log
           python3 ../inputs/.github/scripts/check-fuxi-crypto.py fileset
+      - name: Count reviewed pairs and outstanding references
+        if: always()
+        working-directory: core
+        run: |
+          if [[ -f "out/fuxi/$PROFILE/fuxi/kernel/kernel.map.json" ]]; then
+            python3 ../inputs/.github/scripts/report-reviewed.py
+          fi
       - name: Gather build logs and mapping result
         if: always()
         env:

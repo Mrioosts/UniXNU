@@ -1,0 +1,1045 @@
+{
+  "inputs": {
+    "kernelcache_sha256": "349c4692a6a85df0d396681f28d2d48dc04b95c6d60df0f94d84501e3d0c57e3",
+    "entry": "com.apple.kernel"
+  },
+  "kernel_uuid": "a5a62616-fa9c-337e-9c97-41bb2d427c63",
+  "reference_kernelcache_sha256": "38e6d9fa5f789b8228f4617ef4c6d2a3fd8ab564abdc9b62920f1db53fc1780a",
+  "functions": [
+    {
+      "original": "0xfffffe000abd321c",
+      "original_size": 88,
+      "original_sha256": "8cd700ec6617a84ffa6a1e312aa36735a642a88a50a983e1de900daa9a0dc8d0",
+      "native_symbol": "_lck_mtx_init",
+      "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
+      "clients": {
+        "com.apple.driver.ApplePMGR": 1,
+        "com.apple.filesystems.apfs": 1,
+        "com.apple.security.sandbox": 1
+      },
+      "reference_original": "0xfffffe000ad431a4"
+    },
+    {
+      "original": "0xfffffe000abd4944",
+      "original_size": 140,
+      "original_sha256": "a9ea9b2da2b2201df57168062b611984ff5a0028cb2329e790b466ae7c7d40a9",
+      "native_symbol": "_lck_rw_init",
+      "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
+      "clients": {
+        "com.apple.driver.AppleMobileFileIntegrity": 1,
+        "com.apple.filesystems.apfs": 1,
+        "com.apple.security.sandbox": 1
+      },
+      "reference_original": "0xfffffe000ad448bc"
+    },
+    {
+      "original": "0xfffffe000abd6130",
+      "original_size": 84,
+      "original_sha256": "a31c2de49cb5be125d20e3846fceecdc14e5db5d2b7f4cbf8d7059c67f11524c",
+      "native_symbol": "_lck_rw_unlock_shared",
+      "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
+      "clients": {
+        "com.apple.driver.AppleMobileFileIntegrity": 1,
+        "com.apple.filesystems.apfs": 1,
+        "com.apple.security.sandbox": 1
+      },
+      "reference_original": "0xfffffe000ad46088"
+    },
+    {
+      "original": "0xfffffe000abd6184",
+      "original_size": 84,
+      "original_sha256": "cc6444b40ad3100f0ea412d03782effae0f437abfb8fec2c094ecdbe9d88cd09",
+      "native_symbol": "_lck_rw_unlock_exclusive",
+      "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
+      "clients": {
+        "com.apple.driver.AppleMobileFileIntegrity": 1,
+        "com.apple.filesystems.apfs": 1,
+        "com.apple.security.sandbox": 1
+      },
+      "reference_original": "0xfffffe000ad460dc"
+    },
+    {
+      "original": "0xfffffe000abe1a40",
+      "original_size": 56,
+      "original_sha256": "fc40ae160d329d2103fe9e9278509ed29d360daa7f457b36a61ddb3db9e4b7d4",
+      "native_symbol": "_printf",
+      "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
+      "clients": {
+        "com.apple.AppleFSCompression.AppleFSCompressionTypeZlib": 1,
+        "com.apple.driver.AppleARMPlatform": 1,
+        "com.apple.driver.AppleARMWatchdogTimer": 1,
+        "com.apple.driver.AppleIISController": 1,
+        "com.apple.driver.AppleMobileFileIntegrity": 1,
+        "com.apple.filesystems.apfs": 1,
+        "com.apple.iokit.IOCryptoAcceleratorFamily": 1,
+        "com.apple.iokit.IOGPUFamily": 1,
+        "com.apple.iokit.IOHDCPFamily": 1,
+        "com.apple.iokit.IOSurface": 1,
+        "com.apple.security.sandbox": 1
+      },
+      "reference_original": "0xfffffe000ad51994"
+    },
+    {
+      "original": "0xfffffe000abe1bc0",
+      "original_size": 36,
+      "original_sha256": "7a7c5dafbe7f84f5eda81981230c2cb2c4a3432432ec2a1be3192f236a9eb51f",
+      "native_symbol": "_vprintf",
+      "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
+      "clients": {
+        "com.apple.driver.AppleEffaceableStorage": 1,
+        "com.apple.filesystems.apfs": 1
+      },
+      "reference_original": "0xfffffe000ad51b14"
+    },
+    {
+      "original": "0xfffffe000ac04b74",
+      "original_size": 80,
+      "original_sha256": "65ae181f5010879d65e445e658e53042197154e3b5ff16f70cf6a4dd6e8c5c24",
+      "native_symbol": "_smr_leave",
+      "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
+      "clients": {
+        "com.apple.filesystems.apfs": 1
+      },
+      "reference_original": "0xfffffe000ad74b24"
+    },
+    {
+      "original": "0xfffffe000ac4d0fc",
+      "original_size": 60,
+      "original_sha256": "1bcadf418af31736d9a63e1d245a72368dfa16f9b48cbaceb0692015355df19f",
+      "native_symbol": "_mach_to_bsd_errno",
+      "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
+      "clients": {
+        "com.apple.filesystems.apfs": 1
+      },
+      "reference_original": "0xfffffe000adbcfe0"
+    },
+    {
+      "original": "0xfffffe000ac9afdc",
+      "original_size": 36,
+      "original_sha256": "2f6fec562b8d4b942dbabb093a78571b830b4bdf3e9034964852bb7ddac7fbe5",
+      "native_symbol": "_vm_map_page_mask",
+      "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
+      "clients": {
+        "com.apple.driver.AppleMobileFileIntegrity": 1,
+        "com.apple.security.sandbox": 1
+      },
+      "reference_original": "0xfffffe000ae0aeb4"
+    },
+    {
+      "original": "0xfffffe000aca0374",
+      "original_size": 20,
+      "original_sha256": "adc5f6f6f0d2c6c32ce51521ca45e1ea67067c8a8f4598e59f7da541fef87a9a",
+      "native_symbol": "_vm_map_copyin",
+      "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
+      "clients": {
+        "com.apple.driver.AppleMobileFileIntegrity": 1
+      },
+      "reference_original": "0xfffffe000ae1024c"
+    },
+    {
+      "original": "0xfffffe000acceff8",
+      "original_size": 60,
+      "original_sha256": "0c1008028891282d605d4c849d5df26b495a581d2026d819f28ccdf546388839",
+      "native_symbol": "_upl_valid_page",
+      "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
+      "clients": {
+        "com.apple.filesystems.apfs": 1
+      },
+      "reference_original": "0xfffffe000ae3ee30"
+    },
+    {
+      "original": "0xfffffe000acd6498",
+      "original_size": 44,
+      "original_sha256": "bc74c5dddea0fba3483910e52839bb71601ab89dbf3f4b14b63eb85d28acc4c8",
+      "native_symbol": "_upl_page_present",
+      "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
+      "clients": {
+        "com.apple.filesystems.apfs": 1
+      },
+      "reference_original": "0xfffffe000ae462d0"
+    },
+    {
+      "original": "0xfffffe000acd64c4",
+      "original_size": 56,
+      "original_sha256": "f1af82d101a3cacbfbc14ce825902314c70e6f3d1ad52658a000d193bb6e36d3",
+      "native_symbol": "_upl_dirty_page",
+      "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
+      "clients": {
+        "com.apple.filesystems.apfs": 1
+      },
+      "reference_original": "0xfffffe000ae462fc"
+    },
+    {
+      "original": "0xfffffe000ad1338c",
+      "original_size": 68,
+      "original_sha256": "6a35e76a0170b2122f6161e4e6a0b6d651d4ba1b5105a710e4b7c3e468ce68d4",
+      "native_symbol": "___memcpy_chk",
+      "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
+      "clients": {
+        "com.apple.kec.corecrypto": 1
+      },
+      "reference_original": "0xfffffe000ae82cd4"
+    },
+    {
+      "original": "0xfffffe000ad4c9b4",
+      "original_size": 704,
+      "original_sha256": "f82c35639928428ff749ea7341eca3f3ca6bed8d45716e5e27376962aa73c0ec",
+      "native_symbol": "_copyinstr",
+      "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
+      "clients": {
+        "com.apple.filesystems.apfs": 1,
+        "com.apple.security.AppleImage4": 1,
+        "com.apple.security.sandbox": 1
+      },
+      "reference_original": "0xfffffe000aebbb08"
+    },
+    {
+      "original": "0xfffffe000ad4ed54",
+      "original_size": 84,
+      "original_sha256": "9bd1ff2b22664f56f8df0893587bb2ca6bdf904408d46e789e0249bc3b1343d5",
+      "native_symbol": "_cpu_to_processor",
+      "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
+      "clients": {
+        "com.apple.driver.AppleARMWatchdogTimer": 1
+      },
+      "reference_original": "0xfffffe000aebde90"
+    },
+    {
+      "original": "0xfffffe000ad57598",
+      "original_size": 60,
+      "original_sha256": "b2abba24172aa23b5c8b4a6573d9aa3f23a7a0a65a3328d891d0ff84d882bac8",
+      "native_symbol": "_ml_cpu_signal",
+      "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
+      "clients": {
+        "com.apple.driver.AppleARMPlatform": 1
+      },
+      "reference_original": "0xfffffe000aec669c"
+    },
+    {
+      "original": "0xfffffe000ad58d54",
+      "original_size": 92,
+      "original_sha256": "6c29ebb64a26d102a035a16b2207f247e73ba7267ecef18741629facfc2464ec",
+      "native_symbol": "_ml_get_cpu_number",
+      "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
+      "clients": {
+        "com.apple.driver.AppleARMPlatform": 1,
+        "com.apple.driver.AppleARMWatchdogTimer": 1
+      },
+      "reference_original": "0xfffffe000aec7e58"
+    },
+    {
+      "original": "0xfffffe000ad58db0",
+      "original_size": 124,
+      "original_sha256": "ed2a4cc35f82d891bf9c3459789bacb974d74cb30c4d132cff6cd03118b28937",
+      "native_symbol": "_ml_get_cluster_number",
+      "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
+      "clients": {
+        "com.apple.driver.AppleARMPlatform": 1
+      },
+      "reference_original": "0xfffffe000aec7eb4"
+    },
+    {
+      "original": "0xfffffe000ad58e2c",
+      "original_size": 92,
+      "original_sha256": "6bdebe889167143cb4c5dadc7f4c5401259669ebc5bf47695887e65c4027cd11",
+      "native_symbol": "_ml_get_cpu_number_local",
+      "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
+      "clients": {
+        "com.apple.driver.ApplePMGR": 1
+      },
+      "reference_original": "0xfffffe000aec7f30"
+    },
+    {
+      "original": "0xfffffe000ad58e88",
+      "original_size": 128,
+      "original_sha256": "ad2deb623b82a48f8b1c485e20d6646f61575c19c1f646d93f16b44e1e27b5f4",
+      "native_symbol": "_ml_get_cluster_number_local",
+      "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
+      "clients": {
+        "com.apple.driver.ApplePMGR": 1
+      },
+      "reference_original": "0xfffffe000aec7f8c"
+    },
+    {
+      "original": "0xfffffe000ad84a74",
+      "original_size": 56,
+      "original_sha256": "3bdd1e632b792db1f759035be3c711e74da9e77825cbe31d6174c3fe2a011ad7",
+      "native_symbol": "_crc32",
+      "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
+      "clients": {
+        "com.apple.driver.AppleEffaceableStorage": 1,
+        "com.apple.iokit.IOStorageFamily": 1
+      },
+      "reference_original": "0xfffffe000aef43d4"
+    },
+    {
+      "original": "0xfffffe000ad92878",
+      "original_size": 148,
+      "original_sha256": "52e1478f5e66cfc5fc4b775e40041bc632a6dfe909272b26305f5071d25a7df2",
+      "native_symbol": "_buf_bawrite",
+      "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
+      "clients": {
+        "com.apple.filesystems.apfs": 1
+      },
+      "reference_original": "0xfffffe000af021c0"
+    },
+    {
+      "original": "0xfffffe000ad9a8d4",
+      "original_size": 100,
+      "original_sha256": "eae23cfa8d529697d68067a7d5433ddf40900e905e94339a25435f067d35ecd4",
+      "native_symbol": "_cluster_max_io_size",
+      "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
+      "clients": {
+        "com.apple.filesystems.apfs": 1
+      },
+      "reference_original": "0xfffffe000af0a218"
+    },
+    {
+      "original": "0xfffffe000ada2c28",
+      "original_size": 372,
+      "original_sha256": "118587b5470952e2ba2c8a656c7961787047f99b1185c80bd7260608c44923d1",
+      "native_symbol": "_cluster_update_range",
+      "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
+      "clients": {
+        "com.apple.filesystems.apfs": 1
+      },
+      "reference_original": "0xfffffe000af1256c"
+    },
+    {
+      "original": "0xfffffe000ade745c",
+      "original_size": 72,
+      "original_sha256": "9cf221553c88dc6f7f4791354ddf55d590e5060a2d6fdf60f73f1f4a396e5b6e",
+      "native_symbol": "_vfs_context_proc",
+      "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
+      "clients": {
+        "com.apple.filesystems.apfs": 1,
+        "com.apple.iokit.IOAVFamily": 1,
+        "com.apple.security.AppleImage4": 1,
+        "com.apple.security.sandbox": 1
+      },
+      "reference_original": "0xfffffe000af56da4"
+    },
+    {
+      "original": "0xfffffe000ade89dc",
+      "original_size": 196,
+      "original_sha256": "e09d897797b3dd241c733cf9380484f702487ce1065fe1137eeae3a86eee4320",
+      "native_symbol": "_vnode_setmountedon",
+      "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
+      "clients": {
+        "com.apple.filesystems.apfs": 1
+      },
+      "reference_original": "0xfffffe000af58324"
+    },
+    {
+      "original": "0xfffffe000ade8aa0",
+      "original_size": 196,
+      "original_sha256": "60cf87f8931c5db1064434457c61ceba3ce1c9fe0b96702c97733b3fd6d176d4",
+      "native_symbol": "_vnode_clearmountedon",
+      "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
+      "clients": {
+        "com.apple.filesystems.apfs": 1
+      },
+      "reference_original": "0xfffffe000af583e8"
+    },
+    {
+      "original": "0xfffffe000adea9d0",
+      "original_size": 104,
+      "original_sha256": "e4eb273384ce03152c45b2b4f4b76a1da47e774bf61b67e5e81d1d479c984371",
+      "native_symbol": "_VNOP_FSYNC",
+      "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
+      "clients": {
+        "com.apple.filesystems.apfs": 1
+      },
+      "reference_original": "0xfffffe000af5a318"
+    },
+    {
+      "original": "0xfffffe000adec5a8",
+      "original_size": 108,
+      "original_sha256": "a4f6a375bbc054751fdcb087f38a02101807c67c62de9891ec16584e57cdf915",
+      "native_symbol": "_VNOP_GETXATTR",
+      "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
+      "clients": {
+        "com.apple.AppleFSCompression.AppleFSCompressionTypeZlib": 1
+      },
+      "reference_original": "0xfffffe000af5bef0"
+    },
+    {
+      "original": "0xfffffe000adecbb0",
+      "original_size": 76,
+      "original_sha256": "3f74b7977968530d6f521bd094739c3389f66c856b6a64538e6cf1677c05cab1",
+      "native_symbol": "_need_fsevent",
+      "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
+      "clients": {
+        "com.apple.filesystems.apfs": 1
+      },
+      "reference_original": "0xfffffe000af5c4f8"
+    },
+    {
+      "original": "0xfffffe000adfe368",
+      "original_size": 20,
+      "original_sha256": "6a28371ea3ec3c228feeb1c557116812b1d542111e6695b1e4dc3885f5bc5b73",
+      "native_symbol": "_throttle_lowpri_window",
+      "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
+      "clients": {
+        "com.apple.filesystems.apfs": 1
+      },
+      "reference_original": "0xfffffe000af6dc88"
+    },
+    {
+      "original": "0xfffffe000b0b23ec",
+      "original_size": 16,
+      "original_sha256": "63f7baef323892990578a57f6f1fa48d54de1f990c7b9d95c9036bbd3fa539c5",
+      "native_symbol": "_get_aiotask",
+      "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
+      "clients": {
+        "com.apple.iokit.IOStorageFamily": 1
+      },
+      "reference_original": "0xfffffe000b221130"
+    },
+    {
+      "original": "0xfffffe000b0f4370",
+      "original_size": 368,
+      "original_sha256": "af1f810c5ff231410a83da95c621483c50541ddae7d2b8586bc1d14021d6bbc7",
+      "native_symbol": "_proc_parent",
+      "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
+      "clients": {
+        "com.apple.security.sandbox": 1
+      },
+      "reference_original": "0xfffffe000b263060"
+    },
+    {
+      "original": "0xfffffe000b0f44e0",
+      "original_size": 124,
+      "original_sha256": "0639fda98a827dc15ed1b89fba9f521fee27ace3b486a804553ed11e383c7a9b",
+      "native_symbol": "_proc_name",
+      "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
+      "clients": {
+        "com.apple.driver.AppleM2ScalerCSCDriver": 1,
+        "com.apple.driver.AppleMobileFileIntegrity": 1,
+        "com.apple.filesystems.apfs": 1,
+        "com.apple.iokit.CoreAnalyticsFamily": 1,
+        "com.apple.iokit.IOGPUFamily": 1,
+        "com.apple.iokit.IOHIDFamily": 1,
+        "com.apple.iokit.IOSurface": 1
+      },
+      "reference_original": "0xfffffe000b2631d0"
+    },
+    {
+      "original": "0xfffffe000b0f4a70",
+      "original_size": 24,
+      "original_sha256": "aea2b55f8d66abe630c162c148a2eace9021fda1be01b90575a43db9d1b38486",
+      "native_symbol": "_proc_task",
+      "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
+      "clients": {
+        "com.apple.driver.AppleMobileFileIntegrity": 1,
+        "com.apple.filesystems.apfs": 1,
+        "com.apple.security.AppleImage4": 1,
+        "com.apple.security.sandbox": 1
+      },
+      "reference_original": "0xfffffe000b263760"
+    },
+    {
+      "original": "0xfffffe000b0f546c",
+      "original_size": 288,
+      "original_sha256": "fd19479130925557c8d6dd98f1a13c1e2b688973fb77f3f2718105b526b40045",
+      "native_symbol": "_proc_getexecutablevnode",
+      "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
+      "clients": {
+        "com.apple.driver.AppleMobileFileIntegrity": 1
+      },
+      "reference_original": "0xfffffe000b26415c"
+    },
+    {
+      "original": "0xfffffe000b0f558c",
+      "original_size": 240,
+      "original_sha256": "0cfde93c83df3e0d0fd27ff31ac9c9fe3ea741573bad2fc7fb0c95a1fb434125",
+      "native_symbol": "_proc_getexecutablevnode_noblock",
+      "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
+      "clients": {
+        "com.apple.security.sandbox": 1
+      },
+      "reference_original": "0xfffffe000b26427c"
+    },
+    {
+      "original": "0xfffffe000b11326c",
+      "original_size": 128,
+      "original_sha256": "6a60420abb167cd0490c14ac86d48fd70d4112284df11dde1489d7b4921c0078",
+      "native_symbol": "_sysctl_handle_opaque",
+      "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
+      "clients": {
+        "com.apple.security.AppleImage4": 1
+      },
+      "reference_original": "0xfffffe000b281f18"
+    },
+    {
+      "original": "0xfffffe000b191b6c",
+      "original_size": 300,
+      "original_sha256": "39f7da063acc4048d7b0510d8210b4aa7ddc492ebf1ba53bd2e10349f288223f",
+      "native_symbol": "_sock_getsockname",
+      "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
+      "clients": {
+        "com.apple.security.sandbox": 1
+      },
+      "reference_original": "0xfffffe000b3006b8"
+    },
+    {
+      "original": "0xfffffe000b266a30",
+      "original_size": 32,
+      "original_sha256": "e70e74087d15950f6d653a8c12e0f94d6e1f52df3029a5c79731e3d28426d67d",
+      "native_symbol": "__ZNK11OSMetaClass19instanceConstructedEv",
+      "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
+      "clients": {
+        "com.apple.AppleFSCompression.AppleFSCompressionTypeZlib": 1,
+        "com.apple.driver.AppleARMPlatform": 1,
+        "com.apple.driver.AppleARMWatchdogTimer": 1,
+        "com.apple.driver.AppleEffaceableStorage": 1,
+        "com.apple.driver.AppleIISController": 1,
+        "com.apple.driver.AppleM2ScalerCSCDriver": 1,
+        "com.apple.driver.AppleMobileFileIntegrity": 1,
+        "com.apple.driver.ApplePMGR": 1,
+        "com.apple.driver.IODARTFamily": 1,
+        "com.apple.filesystems.apfs": 1,
+        "com.apple.iokit.CoreAnalyticsFamily": 1,
+        "com.apple.iokit.IOAVFamily": 1,
+        "com.apple.iokit.IOAudio2Family": 1,
+        "com.apple.iokit.IOCECFamily": 1,
+        "com.apple.iokit.IOCryptoAcceleratorFamily": 1,
+        "com.apple.iokit.IOGPUFamily": 1,
+        "com.apple.iokit.IOHDCPFamily": 1,
+        "com.apple.iokit.IOHIDFamily": 1,
+        "com.apple.iokit.IOMobileGraphicsFamily": 1,
+        "com.apple.iokit.IOReportFamily": 1,
+        "com.apple.iokit.IOSlowAdaptiveClockingFamily": 1,
+        "com.apple.iokit.IOStorageFamily": 1,
+        "com.apple.iokit.IOSurface": 1,
+        "com.apple.security.AppleImage4": 1,
+        "com.apple.security.Image4": 1
+      },
+      "reference_original": "0xfffffe000b3d41ec"
+    },
+    {
+      "original": "0xfffffe000b268bbc",
+      "original_size": 100,
+      "original_sha256": "bb36eb7fb6e6812ab79c3ad823f524aec0b63c70615ecfe84948ae1a3e5db96f",
+      "native_symbol": "_OSObject_typed_operator_new",
+      "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
+      "clients": {
+        "com.apple.AppleFSCompression.AppleFSCompressionTypeZlib": 1,
+        "com.apple.driver.AppleARMPlatform": 1,
+        "com.apple.driver.AppleARMWatchdogTimer": 1,
+        "com.apple.driver.AppleEffaceableStorage": 1,
+        "com.apple.driver.AppleIISController": 1,
+        "com.apple.driver.AppleM2ScalerCSCDriver": 1,
+        "com.apple.driver.AppleMobileFileIntegrity": 1,
+        "com.apple.driver.ApplePMGR": 1,
+        "com.apple.driver.IODARTFamily": 1,
+        "com.apple.filesystems.apfs": 1,
+        "com.apple.iokit.CoreAnalyticsFamily": 1,
+        "com.apple.iokit.IOAVFamily": 1,
+        "com.apple.iokit.IOAudio2Family": 1,
+        "com.apple.iokit.IOCECFamily": 1,
+        "com.apple.iokit.IOCryptoAcceleratorFamily": 1,
+        "com.apple.iokit.IOGPUFamily": 1,
+        "com.apple.iokit.IOHDCPFamily": 1,
+        "com.apple.iokit.IOHIDFamily": 1,
+        "com.apple.iokit.IOMobileGraphicsFamily": 1,
+        "com.apple.iokit.IOReportFamily": 1,
+        "com.apple.iokit.IOSlowAdaptiveClockingFamily": 1,
+        "com.apple.iokit.IOStorageFamily": 1,
+        "com.apple.iokit.IOSurface": 1,
+        "com.apple.security.AppleImage4": 1,
+        "com.apple.security.Image4": 1
+      },
+      "reference_original": "0xfffffe000b3d6378"
+    },
+    {
+      "original": "0xfffffe000b268c20",
+      "original_size": 100,
+      "original_sha256": "b7d2eec41d87b57fa7f17e5f4fafbb6f9a09f245ee27da509850a805c065e36c",
+      "native_symbol": "_OSObject_typed_operator_delete",
+      "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
+      "clients": {
+        "com.apple.AppleFSCompression.AppleFSCompressionTypeZlib": 1,
+        "com.apple.driver.AppleARMPlatform": 1,
+        "com.apple.driver.AppleARMWatchdogTimer": 1,
+        "com.apple.driver.AppleEffaceableStorage": 1,
+        "com.apple.driver.AppleIISController": 1,
+        "com.apple.driver.AppleM2ScalerCSCDriver": 1,
+        "com.apple.driver.AppleMobileFileIntegrity": 1,
+        "com.apple.driver.ApplePMGR": 1,
+        "com.apple.driver.IODARTFamily": 1,
+        "com.apple.filesystems.apfs": 1,
+        "com.apple.iokit.CoreAnalyticsFamily": 1,
+        "com.apple.iokit.IOAVFamily": 1,
+        "com.apple.iokit.IOAudio2Family": 1,
+        "com.apple.iokit.IOCECFamily": 1,
+        "com.apple.iokit.IOCryptoAcceleratorFamily": 1,
+        "com.apple.iokit.IOGPUFamily": 1,
+        "com.apple.iokit.IOHDCPFamily": 1,
+        "com.apple.iokit.IOHIDFamily": 1,
+        "com.apple.iokit.IOMobileGraphicsFamily": 1,
+        "com.apple.iokit.IOReportFamily": 1,
+        "com.apple.iokit.IOSlowAdaptiveClockingFamily": 1,
+        "com.apple.iokit.IOStorageFamily": 1,
+        "com.apple.iokit.IOSurface": 1,
+        "com.apple.security.AppleImage4": 1,
+        "com.apple.security.Image4": 1
+      },
+      "reference_original": "0xfffffe000b3d63dc"
+    },
+    {
+      "original": "0xfffffe000b2721c8",
+      "original_size": 212,
+      "original_sha256": "c1bd9b345dd7ec9dcbb569ea808c1f018a7cc550f47fe2dd2a2176114a25f442",
+      "native_symbol": "__ZN12OSDictionary14iterateObjectsEU13block_pointerFbPK8OSSymbolP8OSObjectE",
+      "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
+      "clients": {
+        "com.apple.iokit.IOAVFamily": 1,
+        "com.apple.iokit.IOHIDFamily": 1,
+        "com.apple.iokit.IOSurface": 1,
+        "com.apple.security.sandbox": 1
+      },
+      "reference_original": "0xfffffe000b3df984"
+    },
+    {
+      "original": "0xfffffe000b2a9d9c",
+      "original_size": 156,
+      "original_sha256": "e62f444c1df93e801906f99feeff1ae2e00c4491804c39336d3d1be97cff761f",
+      "native_symbol": "__ZN11OSSerialize10setIndexedEb",
+      "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
+      "clients": {
+        "com.apple.iokit.IOHIDFamily": 1
+      },
+      "reference_original": "0xfffffe000b417540"
+    },
+    {
+      "original": "0xfffffe000b2d3da0",
+      "original_size": 28,
+      "original_sha256": "bf9ef62072e14b96f601f489e3a630d88be0aa50507994467e8223f8c3e6463b",
+      "native_symbol": "_IOMallocTypeImpl",
+      "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
+      "clients": {
+        "com.apple.driver.AppleARMPlatform": 1,
+        "com.apple.driver.AppleEffaceableStorage": 1,
+        "com.apple.driver.AppleM2ScalerCSCDriver": 1,
+        "com.apple.driver.AppleMobileFileIntegrity": 1,
+        "com.apple.driver.ApplePMGR": 1,
+        "com.apple.driver.IODARTFamily": 1,
+        "com.apple.filesystems.apfs": 1,
+        "com.apple.iokit.CoreAnalyticsFamily": 1,
+        "com.apple.iokit.IOAVFamily": 1,
+        "com.apple.iokit.IOGPUFamily": 1,
+        "com.apple.iokit.IOHDCPFamily": 1,
+        "com.apple.iokit.IOHIDFamily": 1,
+        "com.apple.iokit.IOMobileGraphicsFamily": 1,
+        "com.apple.iokit.IOStorageFamily": 1,
+        "com.apple.iokit.IOSurface": 1,
+        "com.apple.kext.AppleMatch": 1,
+        "com.apple.security.sandbox": 1
+      },
+      "reference_original": "0xfffffe000b44153c"
+    },
+    {
+      "original": "0xfffffe000b2d4458",
+      "original_size": 24,
+      "original_sha256": "075fedd486c9451ba8a97697c0e271e4d10466c66d3864de18610e2967207603",
+      "native_symbol": "_IOMallocTypeVarImpl",
+      "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
+      "clients": {
+        "com.apple.AppleFSCompression.AppleFSCompressionTypeZlib": 1,
+        "com.apple.driver.AppleARMPlatform": 1,
+        "com.apple.driver.AppleIISController": 1,
+        "com.apple.driver.AppleM2ScalerCSCDriver": 1,
+        "com.apple.driver.AppleMobileFileIntegrity": 1,
+        "com.apple.driver.ApplePMGR": 1,
+        "com.apple.driver.IODARTFamily": 1,
+        "com.apple.filesystems.apfs": 1,
+        "com.apple.iokit.IOAVFamily": 1,
+        "com.apple.iokit.IOGPUFamily": 1,
+        "com.apple.iokit.IOReportFamily": 1,
+        "com.apple.iokit.IOSlowAdaptiveClockingFamily": 1,
+        "com.apple.iokit.IOStorageFamily": 1,
+        "com.apple.iokit.IOSurface": 1,
+        "com.apple.kext.AppleMatch": 1,
+        "com.apple.security.sandbox": 1
+      },
+      "reference_original": "0xfffffe000b441bf4"
+    },
+    {
+      "original": "0xfffffe000b2d4d38",
+      "original_size": 60,
+      "original_sha256": "cf0a1bea17cbc9608095f9e6031c32a6236b92ef30b797b8fcbb973df3fde6fe",
+      "native_symbol": "_IOLockFree",
+      "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
+      "clients": {
+        "com.apple.driver.AppleARMPlatform": 1,
+        "com.apple.driver.AppleM2ScalerCSCDriver": 1,
+        "com.apple.driver.AppleMobileFileIntegrity": 1,
+        "com.apple.driver.IODARTFamily": 1,
+        "com.apple.filesystems.apfs": 1,
+        "com.apple.iokit.CoreAnalyticsFamily": 1,
+        "com.apple.iokit.IOAVFamily": 1,
+        "com.apple.iokit.IOGPUFamily": 1,
+        "com.apple.iokit.IOHIDFamily": 1,
+        "com.apple.iokit.IOMobileGraphicsFamily": 1,
+        "com.apple.iokit.IOReportFamily": 1,
+        "com.apple.iokit.IOStorageFamily": 1,
+        "com.apple.iokit.IOSurface": 1
+      },
+      "reference_original": "0xfffffe000b4424d4"
+    },
+    {
+      "original": "0xfffffe000b30518c",
+      "original_size": 320,
+      "original_sha256": "f66baeda2fb159f05158bac24e65d9a5f2c8a3a05c7f23af4b3fa02d100b6132",
+      "native_symbol": "__ZN9IOService15serviceMatchingEPKcP12OSDictionary",
+      "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
+      "clients": {
+        "com.apple.driver.AppleARMPlatform": 1,
+        "com.apple.driver.AppleARMWatchdogTimer": 1,
+        "com.apple.driver.AppleM2ScalerCSCDriver": 1,
+        "com.apple.driver.AppleMobileFileIntegrity": 1,
+        "com.apple.driver.ApplePMGR": 1,
+        "com.apple.filesystems.apfs": 1,
+        "com.apple.iokit.IOAVFamily": 1,
+        "com.apple.iokit.IOGPUFamily": 1,
+        "com.apple.iokit.IOHDCPFamily": 1,
+        "com.apple.iokit.IOHIDFamily": 1,
+        "com.apple.iokit.IOMobileGraphicsFamily": 1,
+        "com.apple.iokit.IOStorageFamily": 1,
+        "com.apple.security.AppleImage4": 1,
+        "com.apple.security.Image4": 1,
+        "com.apple.security.sandbox": 1
+      },
+      "reference_original": "0xfffffe000b472934"
+    },
+    {
+      "original": "0xfffffe000b339b18",
+      "original_size": 40,
+      "original_sha256": "9128c527e2274be1c86889c9e538f6a2b1041517fd46c2d71a00945e22450866",
+      "native_symbol": "__ZN12IODMACommand12OutputHost32EPS_NS_9Segment64EPvj",
+      "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
+      "clients": {
+        "com.apple.driver.AppleARMPlatform": 1,
+        "com.apple.driver.AppleIISController": 1,
+        "com.apple.iokit.IOAVFamily": 1
+      },
+      "reference_original": "0xfffffe000b4a715c"
+    },
+    {
+      "original": "0xfffffe000b33cc64",
+      "original_size": 40,
+      "original_sha256": "7b4649bc8eb8ed3ae87fb5efc6a734390f930bb9ee32b58efc1482d1265ef750",
+      "native_symbol": "__ZN12IODMACommand12OutputHost64EPS_NS_9Segment64EPvj",
+      "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
+      "clients": {
+        "com.apple.iokit.IOStorageFamily": 1
+      },
+      "reference_original": "0xfffffe000b4aa2a8"
+    },
+    {
+      "original": "0xfffffe000b34e64c",
+      "original_size": 20,
+      "original_sha256": "10b95cbdfc052306b24210bc033823da2bfa0aacd171b6d5de4cda5e35f5d1bd",
+      "native_symbol": "__ZN18IOMemoryDescriptor10setContextEP8OSObject",
+      "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
+      "clients": {
+        "com.apple.iokit.IOSurface": 1
+      },
+      "reference_original": "0xfffffe000b4bbc84"
+    },
+    {
+      "original": "0xfffffe000b34e660",
+      "original_size": 56,
+      "original_sha256": "2968da96271dcc4566b15bc1dc43f703bd6249d2ff0df56c38de631d6f948a7f",
+      "native_symbol": "__ZN18IOMemoryDescriptor15getDescriptorIDEv",
+      "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
+      "clients": {
+        "com.apple.iokit.IOGPUFamily": 1,
+        "com.apple.iokit.IOSurface": 1
+      },
+      "reference_original": "0xfffffe000b4bbc98"
+    },
+    {
+      "original": "0xfffffe000b3873b4",
+      "original_size": 400,
+      "original_sha256": "c74728cb3ab83353e01a441e5b44b862dc20ed8039c4135a607b7971a1b6581c",
+      "native_symbol": "_IOCircularDataQueueEnqueue",
+      "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
+      "clients": {
+        "com.apple.iokit.IOHIDFamily": 1
+      },
+      "reference_original": "0xfffffe000b4f49a0"
+    },
+    {
+      "original": "0xfffffe000b38b148",
+      "original_size": 660,
+      "original_sha256": "8e884f625c3f56f560c272b718f8a9108ed4530e85af4b587322dce37581b444",
+      "native_symbol": "__ZN10IOReporter16updateAllReportsEP5OSSetP19IOReportChannelListjPvS4_",
+      "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
+      "clients": {
+        "com.apple.driver.AppleARMPlatform": 1,
+        "com.apple.driver.AppleIISController": 1,
+        "com.apple.driver.ApplePMGR": 1,
+        "com.apple.iokit.CoreAnalyticsFamily": 1,
+        "com.apple.iokit.IOAudio2Family": 1,
+        "com.apple.iokit.IOGPUFamily": 1,
+        "com.apple.iokit.IOHIDFamily": 1
+      },
+      "reference_original": "0xfffffe000b4f8734"
+    },
+    {
+      "original": "0xfffffe000b38b3dc",
+      "original_size": 304,
+      "original_sha256": "6db25a63e6e1533bbf4c4a1f9e7b24141df02bea751b26c9b53f37c81a837f60",
+      "native_symbol": "__ZN10IOReporter12updateReportEP19IOReportChannelListjPvS2_",
+      "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
+      "clients": {
+        "com.apple.driver.AppleARMPlatform": 1
+      },
+      "reference_original": "0xfffffe000b4f89c8"
+    },
+    {
+      "original": "0xfffffe000b3ec5a8",
+      "original_size": 36,
+      "original_sha256": "2b2b59d4a3ff226ee9b70cf97489a3d66b4d97a9147c8a121f7faabb480ee347",
+      "native_symbol": "_PE_parse_boot_argn",
+      "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
+      "clients": {
+        "com.apple.driver.AppleARMPlatform": 1,
+        "com.apple.driver.AppleARMWatchdogTimer": 1,
+        "com.apple.driver.AppleEffaceableStorage": 1,
+        "com.apple.driver.AppleIISController": 1,
+        "com.apple.driver.AppleM2ScalerCSCDriver": 1,
+        "com.apple.driver.AppleMobileFileIntegrity": 1,
+        "com.apple.driver.ApplePMGR": 1,
+        "com.apple.driver.IODARTFamily": 1,
+        "com.apple.filesystems.apfs": 1,
+        "com.apple.iokit.CoreAnalyticsFamily": 1,
+        "com.apple.iokit.IOAVFamily": 1,
+        "com.apple.iokit.IOCryptoAcceleratorFamily": 1,
+        "com.apple.iokit.IOGPUFamily": 1,
+        "com.apple.iokit.IOHDCPFamily": 1,
+        "com.apple.iokit.IOHIDFamily": 1,
+        "com.apple.iokit.IOMobileGraphicsFamily": 1,
+        "com.apple.iokit.IOSlowAdaptiveClockingFamily": 1,
+        "com.apple.iokit.IOStorageFamily": 1,
+        "com.apple.iokit.IOSurface": 1,
+        "com.apple.kec.corecrypto": 1,
+        "com.apple.security.AppleImage4": 1,
+        "com.apple.security.sandbox": 1
+      },
+      "reference_original": "0xfffffe000b559ae8"
+    },
+    {
+      "original": "0xfffffe000b3ecca4",
+      "original_size": 36,
+      "original_sha256": "55de1139dcc7f837a3c53a93abeb20235f3d439f6e0aada8bce3c8919a7fc580",
+      "native_symbol": "_PE_parse_boot_arg_str",
+      "evidence": "All reported references agree at the same section offset in UUID-identical client binaries, with identical fixup metadata. Both kernels have a unique normalized function body and the same strings in the same positions. The upstream reviewed reference function hash was verified.",
+      "clients": {
+        "com.apple.security.sandbox": 1
+      },
+      "reference_original": "0xfffffe000b55a1e4"
+    },
+    {
+      "original": "0xfffffe000ac2aab4",
+      "original_size": 92,
+      "original_sha256": "fa5a922d0d2d9730b86eb825c4d916db989b8e14b008e555f78bf9e3140a23ea",
+      "native_symbol": "_thread_call_enter_delayed",
+      "evidence": "The null-call diagnostic passes this exact __FUNCTION__ and thread_call.c. The normal path forwards the deadline and the optional parameter in the source ABI to the same internal function. Checked against osfmk/kern/thread_call.c.",
+      "clients": {
+        "com.apple.driver.IODARTFamily": 1,
+        "com.apple.iokit.IOGPUFamily": 1
+      }
+    },
+    {
+      "original": "0xfffffe000ac2ab10",
+      "original_size": 92,
+      "original_sha256": "3c0144c2e177b2807702cd0da1ad56e7b371ad3a85f995d658175d525d118653",
+      "native_symbol": "_thread_call_enter1_delayed",
+      "evidence": "The null-call diagnostic passes this exact __FUNCTION__ and thread_call.c. The normal path forwards the deadline and the optional parameter in the source ABI to the same internal function. Checked against osfmk/kern/thread_call.c.",
+      "clients": {
+        "com.apple.driver.ApplePMGR": 1,
+        "com.apple.security.AppleImage4": 1
+      }
+    }
+  ],
+  "data": [
+    {
+      "original": "0xfffffe000b7b0fc0",
+      "native_symbol": "_gIOParentMatchKey",
+      "evidence": "Multiple UUID-identical independent clients reference the same reviewed object and section in both kernels. All reported references agree at matching section offsets and fixup metadata.",
+      "reference_original": "0xfffffe000b929680",
+      "clients": {
+        "com.apple.driver.ApplePMGR": 1,
+        "com.apple.iokit.IOAVFamily": 1,
+        "com.apple.iokit.IOHDCPFamily": 1
+      }
+    },
+    {
+      "original": "0xfffffe000b7b3000",
+      "native_symbol": "_gIOAllCPUInitializedKey",
+      "evidence": "Multiple UUID-identical independent clients reference the same reviewed object and section in both kernels. All reported references agree at matching section offsets and fixup metadata.",
+      "reference_original": "0xfffffe000b92b6c0",
+      "clients": {
+        "com.apple.driver.AppleARMPlatform": 1,
+        "com.apple.driver.AppleARMWatchdogTimer": 1
+      }
+    },
+    {
+      "original": "0xfffffe0007ec7ed8",
+      "native_symbol": "__ZN8OSObject9metaClassE",
+      "evidence": "Multiple UUID-identical independent clients reference the same reviewed object and section in both kernels. All reported references agree at matching section offsets and fixup metadata.",
+      "reference_original": "0xfffffe0007ed80c8",
+      "clients": {
+        "com.apple.iokit.IOHIDFamily": 1,
+        "com.apple.iokit.IOSurface": 1
+      }
+    },
+    {
+      "original": "0xfffffe0007ef54d8",
+      "native_symbol": "__ZN18IOMemoryDescriptor9metaClassE",
+      "evidence": "Multiple UUID-identical independent clients reference the same reviewed object and section in both kernels. All reported references agree at matching section offsets and fixup metadata.",
+      "reference_original": "0xfffffe0007f056c8",
+      "clients": {
+        "com.apple.iokit.IOHIDFamily": 1,
+        "com.apple.iokit.IOReportFamily": 1,
+        "com.apple.iokit.IOStorageFamily": 1,
+        "com.apple.iokit.IOSurface": 1
+      }
+    },
+    {
+      "original": "0xfffffe000b7190b0",
+      "native_symbol": "_vnop_getnamedstream_desc",
+      "evidence": "Both vnode operation descriptors contain their declared operation name at +8. All reported references agree at matching section offsets and fixup metadata.",
+      "reference_original": "0xfffffe000b8910b0",
+      "clients": {
+        "com.apple.filesystems.apfs": 1
+      }
+    },
+    {
+      "original": "0xfffffe000b7190f0",
+      "native_symbol": "_vnop_makenamedstream_desc",
+      "evidence": "Both vnode operation descriptors contain their declared operation name at +8. All reported references agree at matching section offsets and fixup metadata.",
+      "reference_original": "0xfffffe000b8910f0",
+      "clients": {
+        "com.apple.filesystems.apfs": 1
+      }
+    },
+    {
+      "original": "0xfffffe000b719130",
+      "native_symbol": "_vnop_removenamedstream_desc",
+      "evidence": "Both vnode operation descriptors contain their declared operation name at +8. All reported references agree at matching section offsets and fixup metadata.",
+      "reference_original": "0xfffffe000b891130",
+      "clients": {
+        "com.apple.filesystems.apfs": 1
+      }
+    },
+    {
+      "original": "0xfffffe000b719228",
+      "native_symbol": "_vnop_create_desc",
+      "evidence": "Both vnode operation descriptors contain their declared operation name at +8. All reported references agree at matching section offsets and fixup metadata.",
+      "reference_original": "0xfffffe000b891228",
+      "clients": {
+        "com.apple.filesystems.apfs": 4
+      }
+    },
+    {
+      "original": "0xfffffe000b7192a8",
+      "native_symbol": "_vnop_mknod_desc",
+      "evidence": "Both vnode operation descriptors contain their declared operation name at +8. All reported references agree at matching section offsets and fixup metadata.",
+      "reference_original": "0xfffffe000b8912a8",
+      "clients": {
+        "com.apple.filesystems.apfs": 3
+      }
+    },
+    {
+      "original": "0xfffffe000b7192e8",
+      "native_symbol": "_vnop_setattr_desc",
+      "evidence": "Both vnode operation descriptors contain their declared operation name at +8. All reported references agree at matching section offsets and fixup metadata.",
+      "reference_original": "0xfffffe000b8912e8",
+      "clients": {
+        "com.apple.filesystems.apfs": 4
+      }
+    },
+    {
+      "original": "0xfffffe000b719328",
+      "native_symbol": "_vnop_write_desc",
+      "evidence": "Both vnode operation descriptors contain their declared operation name at +8. All reported references agree at matching section offsets and fixup metadata.",
+      "reference_original": "0xfffffe000b891328",
+      "clients": {
+        "com.apple.filesystems.apfs": 5
+      }
+    },
+    {
+      "original": "0xfffffe0007ef7278",
+      "native_symbol": "__ZN9IOService9metaClassE",
+      "evidence": "Multiple UUID-identical independent clients reference the same reviewed object and section in both kernels. All reported references agree at matching section offsets and fixup metadata.",
+      "reference_original": "0xfffffe0007f07468",
+      "clients": {
+        "com.apple.driver.AppleARMPlatform": 1,
+        "com.apple.driver.AppleARMWatchdogTimer": 1,
+        "com.apple.driver.ApplePMGR": 1,
+        "com.apple.filesystems.apfs": 1,
+        "com.apple.iokit.IOAVFamily": 1,
+        "com.apple.iokit.IOHIDFamily": 1,
+        "com.apple.iokit.IOMobileGraphicsFamily": 1,
+        "com.apple.iokit.IOStorageFamily": 1,
+        "com.apple.security.sandbox": 1
+      }
+    },
+    {
+      "original": "0xfffffe0007ef7280",
+      "native_symbol": "__ZN8OSString9metaClassE",
+      "evidence": "Multiple UUID-identical independent clients reference the same reviewed object and section in both kernels. All reported references agree at matching section offsets and fixup metadata.",
+      "reference_original": "0xfffffe0007f07470",
+      "clients": {
+        "com.apple.driver.AppleARMPlatform": 1,
+        "com.apple.driver.AppleM2ScalerCSCDriver": 1,
+        "com.apple.driver.AppleMobileFileIntegrity": 1,
+        "com.apple.filesystems.apfs": 1,
+        "com.apple.iokit.CoreAnalyticsFamily": 1,
+        "com.apple.iokit.IOAVFamily": 1,
+        "com.apple.iokit.IOAudio2Family": 1,
+        "com.apple.iokit.IOGPUFamily": 1,
+        "com.apple.iokit.IOHIDFamily": 1,
+        "com.apple.iokit.IOMobileGraphicsFamily": 1,
+        "com.apple.iokit.IOStorageFamily": 1,
+        "com.apple.iokit.IOSurface": 1,
+        "com.apple.security.AppleImage4": 1,
+        "com.apple.security.sandbox": 1
+      }
+    },
+    {
+      "original": "0xfffffe0007ef7298",
+      "native_symbol": "__ZN7OSArray9metaClassE",
+      "evidence": "Multiple UUID-identical independent clients reference the same reviewed object and section in both kernels. All reported references agree at matching section offsets and fixup metadata.",
+      "reference_original": "0xfffffe0007f07488",
+      "clients": {
+        "com.apple.driver.AppleARMPlatform": 1,
+        "com.apple.driver.AppleM2ScalerCSCDriver": 1,
+        "com.apple.driver.ApplePMGR": 1,
+        "com.apple.iokit.IOAVFamily": 1,
+        "com.apple.iokit.IOAudio2Family": 1,
+        "com.apple.iokit.IOGPUFamily": 1,
+        "com.apple.iokit.IOHIDFamily": 1,
+        "com.apple.iokit.IOMobileGraphicsFamily": 1,
+        "com.apple.iokit.IOReportFamily": 1,
+        "com.apple.iokit.IOSurface": 1,
+        "com.apple.security.sandbox": 1
+      }
+    },
+    {
+      "original": "0xfffffe000b7b0cf8",
+      "native_symbol": "_gIODTPHandleKey",
+      "evidence": "Multiple UUID-identical independent clients reference the same reviewed object and section in both kernels. All reported references agree at matching section offsets and fixup metadata.",
+      "reference_original": "0xfffffe000b9293b8",
+      "clients": {
+        "com.apple.driver.AppleARMPlatform": 1,
+        "com.apple.iokit.IOAVFamily": 1,
+        "com.apple.iokit.IOHDCPFamily": 1
+      }
+    }
+  ]
+}
