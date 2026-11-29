@@ -36,7 +36,7 @@ jobs:
       - name: Verify the input archive and select Xcode
         run: |
           set -eu
-          echo 'cc79b0475b126f0924a870439f999096a7642923d50a2a3f2f97ed4730d90bfa  inputs/fuxi-kernel-inputs.zip' | shasum -a 256 -c -
+          echo '1622b4e6c325a6e655194604dd7e6f25c7604dc5e57eaa490060cba43bac3ab2  inputs/fuxi-kernel-inputs.zip' | shasum -a 256 -c -
           mkdir -p device "core/profiles/os/$PROFILE" results
           unzip -q inputs/fuxi-kernel-inputs.zip -d device
           cp -R "device/os-profiles/$PROFILE/." "core/profiles/os/$PROFILE/"
