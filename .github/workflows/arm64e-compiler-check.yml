@@ -1,0 +1,25 @@
+name: arm64e compiler check
+on: workflow_dispatch
+permissions: {}
+
+jobs:
+  probe:
+    runs-on: macos-26
+    timeout-minutes: 5
+    steps:
+      - name: Test the XNU pointer declaration with Apple Clang
+        shell: bash
+        run: |
+          set -eu
+          if [[ -d /Applications/Xcode_26.6.app/Contents/Developer ]]; then
+            export DEVELOPER_DIR=/Applications/Xcode_26.6.app/Contents/Developer
+          fi
+          xcodebuild -version
+          xcrun --sdk iphoneos clang --version
+          cd "$RUNNER_TEMP"
+          echo 'struct test { void * __ptrauth(2, 1, 123) field; };' > three.c
+          echo 'struct test { void * __ptrauth(2, 1, 123, "authenticates-null-values") field; };' > four.c
+          for source in three.c four.c; do
+            echo "Checking $source"
+            xcrun --sdk iphoneos clang -target arm64e-apple-ios27.0 -mkernel -Werror=unknown-attributes -fsyntax-only "$source"
+          done
