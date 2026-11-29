@@ -20,7 +20,9 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           path: inputs
-          sparse-checkout: fuxi-kernel-inputs.zip
+          sparse-checkout: |
+            /fuxi-kernel-inputs.zip
+            /.github/scripts/check-fuxi-crypto.py
           sparse-checkout-cone-mode: false
           persist-credentials: false
       - name: Check out the tested UniXNU revision
@@ -36,7 +38,7 @@ jobs:
       - name: Verify the input archive and select Xcode
         run: |
           set -eu
-          echo '2e11bc221d16838b14d2c60896a31309d84693a2a6d9cd2c2d8baf0e1e84eaea  inputs/fuxi-kernel-inputs.zip' | shasum -a 256 -c -
+          echo 'd5bd03bc38ee6e15896512127e9d6e35af63d443c52265123757ab6aa796eeb1  inputs/fuxi-kernel-inputs.zip' | shasum -a 256 -c -
           mkdir -p device "core/profiles/os/$PROFILE" results
           unzip -q inputs/fuxi-kernel-inputs.zip -d device
           cp -R "device/os-profiles/$PROFILE/." "core/profiles/os/$PROFILE/"
@@ -57,35 +59,8 @@ jobs:
           set -euo pipefail
           ./unixnu defconfig fuxi_defconfig -D "$UNIXNU_DEVICE"
           ./unixnu kernel -D "$UNIXNU_DEVICE" --skip-prelink 2>&1 | tee ../results/native-build.log
-          python3 - <<'PY'
-          import hashlib, json, os, struct
-          from pathlib import Path
-          directory = Path("out/fuxi") / os.environ["PROFILE"] / "fuxi/kernel"
-          native = (directory / "kernel.macho").read_bytes()
-          record = json.loads((directory / "kernel.json").read_text())
-          magic, cpu, subtype, kind, commands = struct.unpack_from("<5I", native)
-          assert (magic, cpu, subtype & 0xffffff, kind) == (0xfeedfacf, 0x100000c, 2, 2), "expected an arm64e MH_EXECUTE"
-          digest = hashlib.sha256(native).hexdigest()
-          assert record["mode"] == "native-only" and record["native_sha256"] == digest
-          offset = 32
-          for _ in range(commands):
-              command, size = struct.unpack_from("<2I", native, offset)
-              if command == 2 and struct.unpack_from("<I", native, offset + 12)[0] > 0:
-                  break
-              offset += size
-          else:
-              raise ValueError("native kernel has no populated Mach-O symbol table")
-          import sys
-          sys.path.insert(0, str(Path("kits/XnuPrelink").resolve()))
-          from kc_image import Image
-          from fileset_layout import split_references
-          record["split_seg_v2_references"] = sum(1 for _ in split_references(Image(native)))
-          if not record["split_seg_v2_references"]:
-              raise ValueError("arm64e kernel has no split-segment v2 references for fileset relocation")
-          print("Native split-segment v2 references:", record["split_seg_v2_references"])
-          Path("../results/native.json").write_text(json.dumps(record, indent=2))
-          print("Native arm64e kernel with symbols:", digest)
-          PY
+          cp "out/fuxi/$PROFILE/fuxi/kernel/kernel.json" ../results/native.json
+          python3 ../inputs/.github/scripts/check-fuxi-crypto.py native
       - name: Strict prelink against the iPhone 17 kernelcache
         working-directory: core
         env:
@@ -93,6 +68,7 @@ jobs:
         run: |
           set -euo pipefail
           ./unixnu prelink -D "$UNIXNU_DEVICE" 2>&1 | tee ../results/prelink-driver.log
+          python3 ../inputs/.github/scripts/check-fuxi-crypto.py fileset
       - name: Gather build logs and mapping result
         if: always()
         env:
@@ -100,7 +76,7 @@ jobs:
         run: |
           mkdir -p results
           d="core/out/fuxi/$PROFILE/fuxi"
-          for file in "$d"/logs/*.log "$d"/kernel/kernel.failed.json "$d"/kernel/kernel.json; do
+          for file in "$d"/logs/*.log "$d"/kernel/kernel.map.json "$d"/kernel/kernel.failed.json "$d"/kernel/kernel.json; do
             if [[ -f "$file" ]]; then cp "$file" results/; fi
           done
           python3 - <<'PY'
