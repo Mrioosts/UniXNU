@@ -1661,6 +1661,82 @@
         "slot_count": 185,
         "diversity": 60910
       }
+    },
+    {
+      "original": "0xfffffe000ac24168",
+      "native_symbol": "_thread_tid",
+      "clients": {
+        "com.apple.driver.AppleM2ScalerCSCDriver": 1,
+        "com.apple.filesystems.apfs": 1,
+        "com.apple.iokit.IOAVFamily": 1,
+        "com.apple.iokit.IOHDCPFamily": 1,
+        "com.apple.security.sandbox": 1
+      },
+      "review_run": "46222653270",
+      "reference_original": "0xfffffe000ad94128",
+      "original_sha256": "486f0d0485670e933a6986389c215972ab15ae46a265bfa627f24f6f43ee3ab1",
+      "original_size": 16,
+      "evidence": "Both kernel Firehose call sites pass the immediately preceding current_act result and consume the return as the trace thread ID. The two corresponding libdispatch source paths call thread_tid(current_thread()). The donor implementation is a null-checked 64-bit field read as in osfmk/kern/thread.c. Thirteen UUID-identical clients agree on the cross-donor slot."
+    },
+    {
+      "original": "0xfffffe000ac944cc",
+      "native_symbol": "_vm_map_copy_discard",
+      "clients": {
+        "com.apple.driver.AppleMobileFileIntegrity": 1
+      },
+      "review_run": "46222653270",
+      "reference_original": "0xfffffe000ae043a4",
+      "original_sha256": "398711ab7dfe09b1e25da0d715e440c210e4f0a143845963090e21e7eeba4f4a",
+      "original_size": 680,
+      "evidence": "The two 170-instruction bodies use the same vm_map.c error string for invalid vm_map_copy objects and the copy-store removal and deallocation calls. Only one scaled LDR displacement differs. Private.exports names the source implementation."
+    },
+    {
+      "original": "0xfffffe000adec6b0",
+      "native_symbol": "_VNOP_STRATEGY",
+      "clients": {
+        "com.apple.filesystems.apfs": 1
+      },
+      "review_run": "46222653270",
+      "reference_original": "0xfffffe000af5bff8",
+      "original_sha256": "733d2b2d55bcb24b492e54ca89a05108d40e69ebe107a0266fb9d10dce2af435",
+      "original_size": 96,
+      "evidence": "Two independent references from this exact body select the identified vnop_strategy_desc; matches the BSDKernel.exports implementation in bsd/vfs/kpi_vfs.c. The other equal instruction shape does not identify the descriptor."
+    },
+    {
+      "original": "0xfffffe000adf25e0",
+      "native_symbol": "_cp_os_version",
+      "clients": {
+        "com.apple.filesystems.apfs": 1
+      },
+      "review_run": "46222653270",
+      "reference_original": "0xfffffe000af61f28",
+      "original_sha256": "490e3c85202eed3bce3f6c9bb508150503424d53cbead386601e0c845b99aef4",
+      "original_size": 192,
+      "evidence": "Both 48-instruction bodies cache an osversion parser, parse decimal digits, combine the version fields and use 1 on failure. The two changed instructions only move the cache-store displacement. The source in vfs_cprotect.c and Private.exports agree."
+    },
+    {
+      "original": "0xfffffe000b0a7794",
+      "native_symbol": "_ktriage_record",
+      "clients": {
+        "com.apple.filesystems.apfs": 1
+      },
+      "review_run": "46222653270",
+      "reference_original": "0xfffffe000b2164d8",
+      "original_sha256": "9c85791434ae520d189cdc7915db652d287cfa2e110912dca7bf073f3e6b63ee",
+      "original_size": 420,
+      "evidence": "Paired iPad implementation has 105 instructions and the same ordered control flow as iPhone; only a 64-bit LDR displacement differs. Both have five call sites. The Private.exports entry and the triage recording implementation in bsd/kern/kdebug_triage.c agree."
+    },
+    {
+      "original": "0xfffffe000b0faeb4",
+      "native_symbol": "_proc_pgrpid",
+      "clients": {
+        "com.apple.security.sandbox": 1
+      },
+      "review_run": "46222653270",
+      "reference_original": "0xfffffe000b269ba4",
+      "original_sha256": "6093fdd3d959ebd2e704ba0b530470ceee27b3b2f81d673ccc8cdddeed17b8da",
+      "original_size": 12,
+      "evidence": "Both donors have the reviewed three-instruction 32-bit proc field read at +0x24. They resolve the same client slot. The following paired proc_sessionid and the source order and return type in kern_proc.c distinguish the getter from the other equal shapes."
     }
   ],
   "data": [
@@ -2620,6 +2696,71 @@
         ]
       },
       "evidence": "Both kernels have a unique null-terminated vnode operation registry starting with default/strategy/bwrite/lookup. This member has the same explicit vdesc_name at +8, scalar descriptor fields and terminated vnode argument offsets as its reference counterpart. The XNU vnode_if.c initializer, vfs_op_descs entry and Private.exports agree."
+    },
+    {
+      "original": "0xfffffe0007ec0300",
+      "native_symbol": "__ZN5IOCPU9metaClassE",
+      "clients": {
+        "com.apple.driver.AppleARMPlatform": 1
+      },
+      "review_run": "46222653270",
+      "reference_original": "0xfffffe0007ed04f0",
+      "native_object_check": {
+        "points_to": "__ZN5IOCPU10gMetaClassE"
+      },
+      "evidence": "The slot points to __ZN5IOCPU10gMetaClassE in the current phone map. Corresponding UUID-identical client fixups lead to the reviewed iPad slot with the same pointer metadata. Recheck the named native pointee before matching."
+    },
+    {
+      "original": "0xfffffe0007ec7f60",
+      "native_symbol": "__ZN12IOUserClient9metaClassE",
+      "clients": {
+        "com.apple.driver.AppleARMPlatform": 1
+      },
+      "review_run": "46222653270",
+      "reference_original": "0xfffffe0007ed8150",
+      "native_object_check": {
+        "points_to": "__ZN12IOUserClient10gMetaClassE"
+      },
+      "evidence": "The slot points to __ZN12IOUserClient10gMetaClassE in the current phone map. Corresponding UUID-identical client fixups lead to the reviewed iPad slot with the same pointer metadata. Recheck the named native pointee before matching."
+    },
+    {
+      "original": "0xfffffe000b718680",
+      "native_symbol": "__vfs_smr",
+      "clients": {
+        "com.apple.filesystems.apfs": 2
+      },
+      "review_run": "46222653270",
+      "reference_original": "0xfffffe000b890680",
+      "evidence": "APFS references the in-place SMR domain with two initial 64-bit sequence values of 2 and inline name VFS. Both donors agree. nchinit, resize_namecache, vntblinit and dounmount reference this exact phone object. SMR_DEFINE(_vfs_smr, \"VFS\") defines __vfs_smr in Mach-O; the separate const pointer vfs_smr has a different symbol. config/Private.exports aliases _apfs_smr to __vfs_smr.",
+      "native_object_check": {
+        "smr_pointer": "_vfs_smr"
+      }
+    },
+    {
+      "original": "0xfffffe0007ec7ed0",
+      "native_symbol": "__ZN12OSCollection9metaClassE",
+      "clients": {
+        "com.apple.iokit.IOSurface": 1
+      },
+      "review_run": "46222653270",
+      "reference_original": "0xfffffe0007ed80c0",
+      "native_object_check": {
+        "points_to": "__ZN12OSCollection10gMetaClassE"
+      },
+      "evidence": "The slot points to __ZN12OSCollection10gMetaClassE in the current phone map. Corresponding UUID-identical client fixups lead to the reviewed iPad slot with the same pointer metadata. Recheck the named native pointee before matching."
+    },
+    {
+      "original": "0xfffffe000b745538",
+      "native_symbol": "_audio_active",
+      "clients": {
+        "com.apple.security.sandbox": 1
+      },
+      "review_run": "46222653270",
+      "reference_original": "0xfffffe000b8bda38",
+      "evidence": "The two donors agree on the sandbox import and the common-section object. The named high-watermark EXC_RESOURCE path references this address, matching the exported 32-bit audio_active in osfmk/kern/task.c.",
+      "native_object_check": {
+        "zero_int": true
+      }
     }
   ]
 }

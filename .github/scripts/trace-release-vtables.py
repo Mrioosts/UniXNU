@@ -31,7 +31,8 @@ def main():
     rules = json.loads((Path(".github/fuxi") / name).read_text())
     batch = [r for r in rules["functions"] if r.get("review_run") == "46219415249"]
     # Keep the historical control stable if subsequent reviews add other rules.
-    old = {**rules, "functions": [r for r in rules["functions"] if not r.get("review_run")]}
+    old = {**rules, **{kind: [r for r in rules[kind] if not r.get("review_run")]
+                       for kind in ("functions", "data")}}
     control = (json.dumps(old, indent=2) + "\n").encode()
     if digest(control) != "ff6d17248ab73ed5166e6a1c19abf00082da66fca1613c850504224e160fb3eb":
         raise ValueError("Historical control fixture changed")

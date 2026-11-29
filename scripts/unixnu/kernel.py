@@ -397,7 +397,12 @@ def prelink(ctx, adreno_abi=None):
             private_kit = Path(directory) / 'XnuPrelink'
             shutil.copytree(source_tool.parent, private_kit, ignore=shutil.ignore_patterns('.git', '__pycache__'))
             fixture_path = ctx.root / fixture
-            shutil.copyfile(fixture_path, private_kit / 'fixtures' / fixture_path.name)
+            installed = private_kit / 'fixtures' / fixture_path.name
+            shutil.copyfile(fixture_path, installed)
+            if check := spec.get('reviewed_fixture_check'):
+                run(['python3', ctx.root / check, '--native', kernel, '--fixture', installed,
+                     '--report', output.parent / 'vnode-layout.json'], cwd=ctx.tree,
+                    log_file=ctx.logs / 'prelink-fixture-check.log')
             command[1] = private_kit / source_tool.name
         success = False
         try:

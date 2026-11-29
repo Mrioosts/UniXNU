@@ -1,5 +1,11 @@
 name: fuxi kernel and prelink
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      wsl_replay:
+        description: "Upload the two source-built kernels for local WSL prelink replay"
+        type: boolean
+        default: false
 permissions:
   contents: read
 
@@ -25,6 +31,7 @@ jobs:
             /.github/scripts/check-fuxi-crypto.py
             /.github/scripts/report-reviewed.py
             /scripts/unixnu/kernel.py
+            /scripts/fuxi-replay.py
             /.github/scripts/trace-release-vtables.py
             /.github/scripts/check-vnode-layout.py
             /.github/fuxi/fileset-fuxi-24A446-symbols.json
@@ -43,7 +50,7 @@ jobs:
       - name: Verify the input archive and select Xcode
         run: |
           set -eu
-          echo 'd5a234dd4b6c9359b70545c187bc9c1a1658ac1364d4503fe3fc4171a5f596ca  inputs/fuxi-kernel-inputs.zip' | shasum -a 256 -c -
+          echo '971b1a9e6649e55db3bb776a88b852cac300d25c4b9c364445f9ee9bd5198cae  inputs/fuxi-kernel-inputs.zip' | shasum -a 256 -c -
           mkdir -p device "core/profiles/os/$PROFILE" results
           unzip -q inputs/fuxi-kernel-inputs.zip -d device
           cp -R "device/os-profiles/$PROFILE/." "core/profiles/os/$PROFILE/"
@@ -76,7 +83,8 @@ jobs:
           set -euo pipefail
           mkdir -p .github/fuxi
           install -m 0644 ../inputs/.github/fuxi/fileset-fuxi-24A446-symbols.json .github/fuxi/
-          python3 ../inputs/.github/scripts/check-vnode-layout.py
+          mkdir -p .github/scripts
+          install -m 0644 ../inputs/.github/scripts/check-vnode-layout.py .github/scripts/check-vnode-layout.py
           ./unixnu prelink -D "$UNIXNU_DEVICE" 2>&1 | tee ../results/prelink-driver.log
           python3 ../inputs/.github/scripts/check-fuxi-crypto.py fileset
       - name: Count reviewed pairs and outstanding references
@@ -100,7 +108,7 @@ jobs:
         run: |
           mkdir -p results
           d="core/out/fuxi/$PROFILE/fuxi"
-          for file in "$d"/logs/*.log "$d"/kernel/kernel.map.json "$d"/kernel/kernel.failed.json "$d"/kernel/kernel.json; do
+          for file in "$d"/logs/*.log "$d"/kernel/kernel.map.json "$d"/kernel/kernel.failed.json "$d"/kernel/kernel.json "$d"/kernel/vnode-layout.json; do
             if [[ -f "$file" ]]; then cp "$file" results/; fi
           done
           python3 - <<'PY'
@@ -114,6 +122,19 @@ jobs:
               content = re.sub(r"https?://[^\s]+[?&](?:token|sig|signature|key|X-Amz-Signature)=[^\s]+", "***", content, flags=re.I)
               file.write_text(content)
           PY
+      - name: Prepare WSL replay inputs
+        if: ${{ !cancelled() && inputs.wsl_replay && (steps.strict.outcome == 'success' || steps.strict.outcome == 'failure') }}
+        id: replay
+        working-directory: core
+        run: python3 ../inputs/scripts/fuxi-replay.py pack --inputs ../inputs/fuxi-kernel-inputs.zip --directory ../wsl-replay
+      - name: Save WSL replay inputs
+        if: ${{ !cancelled() && steps.replay.outcome == 'success' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: fuxi-wsl-replay
+          path: wsl-replay/
+          retention-days: 7
+          if-no-files-found: error
       - name: Save diagnostics
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9

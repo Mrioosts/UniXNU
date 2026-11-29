@@ -29,6 +29,10 @@ def main():
     for address, names in image.symbols().items():
         for name in names:
             definitions.setdefault(name, set()).add(address)
+    layouts = json.loads((location / "vnode-layout.json").read_text())
+    if layouts["native_sha256"] != digest:
+        raise ValueError("Data object verification used another native executable")
+    checked = {**layouts["descriptors"], **layouts["objects"]}
     pairs = []
     for group in ("functions", "data"):
         for entry in rules[group]:
@@ -40,7 +44,9 @@ def main():
             found = mapping[group].get(entry["original"], {})
             pairs.append({"symbol": name, "original": entry["original"],
                           "native_definitions": [hex(a) for a in sorted(addresses)],
-                          "bound": target is not None and found.get("native") == hex(target),
+                          "bound": (target is not None and found.get("native") == hex(target)
+                                    and checked.get(name, "verified") == "verified"),
+                          "layout_check": checked.get(name),
                           "method": found.get("how")})
     summary = {"native_sha256": digest, "reviewed": len(pairs), "bound": sum(p["bound"] for p in pairs),
                "entries": pairs}
