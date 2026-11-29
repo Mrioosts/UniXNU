@@ -12,7 +12,7 @@ from kc_image import Image
 def main():
     location = Path("out/fuxi") / os.environ["PROFILE"] / "fuxi/kernel"
     results = Path("../results")
-    rules = json.loads((Path("kits/XnuPrelink/fixtures") / "fileset-fuxi-24A446-symbols.json").read_text())
+    rules = json.loads((Path(".github/fuxi") / "fileset-fuxi-24A446-symbols.json").read_text())
     native = json.loads((results / "native.json").read_text())
     data = Path(native["native"]).read_bytes()
     image = Image(data)
@@ -20,6 +20,10 @@ def main():
     mapping = json.loads((location / "kernel.map.json").read_text())
     if digest != native["native_sha256"] or mapping["inputs"] != dict(rules["inputs"], native_sha256=digest):
         raise ValueError("Native kernel, donor identity and map must refer to this run")
+    reference = location.parent / "tree/build/xnu/fileset-reference/mach.release.bcm2837.unstripped.noctf"
+    provenance = json.loads(reference.with_suffix(".json").read_text())
+    if provenance["inputs"]["mode"] != "lto" or mapping.get("reference_sha256") != provenance["sha256"]:
+        raise ValueError("Strict map did not use the built RELEASE/LTO reference")
     starts = set(image.function_starts())
     definitions = {}
     for address, names in image.symbols().items():
@@ -40,6 +44,7 @@ def main():
                           "method": found.get("how")})
     summary = {"native_sha256": digest, "reviewed": len(pairs), "bound": sum(p["bound"] for p in pairs),
                "entries": pairs}
+    summary["reference_sha256"] = provenance["sha256"]
     failed = location / "kernel.failed.json"
     record = json.loads((failed if failed.exists() else location / "kernel.json").read_text())
     if record.get("inputs") == mapping["inputs"] and "missing" in record:
@@ -53,6 +58,10 @@ def main():
     if "remaining_targets" in summary:
         print(f"Strict prelink: {summary['remaining_targets']} remaining targets, "
               f"{summary['remaining_references']} references")
+
+
+    if summary["bound"] != summary["reviewed"]:
+        raise ValueError("Some reviewed symbols did not bind to their unique native definitions; see reviewed-abi.json")
 
 
 if __name__ == "__main__":

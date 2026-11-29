@@ -370,6 +370,18 @@ def prelink(ctx, adreno_abi=None):
         command += ['--root', root]
     if spec.get('early_security_init'):
         command += ['--early-security-init', spec['early_security_init']]
+    if spec.get('build_release_reference_lto'):
+        profile = ctx.board['os']
+        env = dict(os.environ, UNIXNU_XNU_TARGET=profile.get('target', 'ios'),
+                   UNIXNU_IOS_VERSION=profile['ios_version'], UNIXNU_XNU_DARWIN=profile['darwin'],
+                   UNIXNU_XNU_VERSION=profile['xnu_version'])
+        run(['python3', ctx.tree / 'scripts/build-fileset-release-reference.py', '--tree', ctx.tree, '--lto'],
+            cwd=ctx.tree, env=env, log_file=ctx.logs / 'prelink-reference.log')
+        reference = ctx.tree / 'build/xnu/fileset-reference/mach.release.bcm2837.unstripped.noctf'
+        provenance = json.loads(reference.with_suffix('.json').read_text())
+        if provenance['inputs']['mode'] != 'lto' or provenance['sha256'] != sha256_file(reference):
+            raise Error('RELEASE/LTO reference does not match its build record')
+        command += ['--fileset-reference', reference]
     command += spec.get('extra_args', [])
     # A failed rebuild must not remove the last candidate or its record.
     with tempfile.TemporaryDirectory(dir=output.parent, prefix='.prelink-') as directory:
@@ -378,6 +390,15 @@ def prelink(ctx, adreno_abi=None):
         candidate_map = candidate.with_suffix('.map.json')
         if saved_map.is_file():
             shutil.copyfile(saved_map, candidate_map)
+        fixture = spec.get('reviewed_fixture')
+        if fixture:
+            # Keep the source kit pristine and isolate simultaneous builds with different rules.
+            source_tool = ctx.tree / spec['tool']
+            private_kit = Path(directory) / 'XnuPrelink'
+            shutil.copytree(source_tool.parent, private_kit, ignore=shutil.ignore_patterns('.git', '__pycache__'))
+            fixture_path = ctx.root / fixture
+            shutil.copyfile(fixture_path, private_kit / 'fixtures' / fixture_path.name)
+            command[1] = private_kit / source_tool.name
         success = False
         try:
             run(command + ['--output', candidate], cwd=ctx.tree, log_file=ctx.logs / 'prelink.log')

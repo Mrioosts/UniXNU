@@ -16,6 +16,49 @@ from unixnu.util import Error
 
 
 class NativeKernelTests(unittest.TestCase):
+    def test_strict_lto_reference_and_reviewed_fixture(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            kit = root / "kits/XnuPrelink"
+            (kit / "fixtures").mkdir(parents=True)
+            (kit / "emit.py").write_text("")
+            fixture = root / "fileset-test-symbols.json"
+            fixture.write_text("{}")
+            native, donor = root / "native", root / "donor"
+            native.write_bytes(b"native")
+            donor.write_bytes(b"donor")
+            spec = dict(kernel="native", tool="kits/XnuPrelink/emit.py", reviewed_fixture=fixture.name,
+                        build_release_reference_lto=True)
+            ctx = SimpleNamespace(tree=root, root=root, work=root, logs=root, args=SimpleNamespace(skip_prelink=False),
+                                  option=lambda *args: donor, board={"kernel": {"prelink": spec},
+                                  "os": {"ios_version": "27.0", "darwin": "25.5.0", "xnu_version": "12377.121.6"}})
+            reference = root / "build/xnu/fileset-reference/mach.release.bcm2837.unstripped.noctf"
+            reference.parent.mkdir(parents=True)
+            reference.write_bytes(b"reference")
+            provenance = {"inputs": {"mode": "lto"}, "sha256": hashlib.sha256(b"reference").hexdigest()}
+            reference.with_suffix(".json").write_text(json.dumps(provenance))
+            def launch(command, **kw):
+                if "--lto" in command:
+                    self.assertEqual(kw["env"]["UNIXNU_IOS_VERSION"], "27.0")
+                    self.assertEqual(kw["env"]["UNIXNU_XNU_TARGET"], "ios")
+                    return
+                self.assertEqual(command[command.index("--fileset-reference") + 1], reference)
+                self.assertNotIn("--allow-missing", command)
+                self.assertEqual((command[1].parent / "fixtures" / fixture.name).read_bytes(), fixture.read_bytes())
+                self.assertFalse((kit / "fixtures" / fixture.name).exists())
+                output = command[command.index("--output") + 1]
+                output.write_bytes(b"matched")
+                output.with_suffix(".json").write_text("{}")
+            with patch.object(kernel, "run", side_effect=launch) as run:
+                self.assertEqual(kernel.prelink(ctx).read_bytes(), b"matched")
+                self.assertEqual(run.call_count, 2)
+                reference.write_bytes(b"changed")
+                with self.assertRaisesRegex(Error, "does not match"):
+                    kernel.prelink(ctx)
+                self.assertEqual(run.call_count, 3)
+                self.assertEqual((root / "kernel/kernel.macho").read_bytes(), b"matched")
+
+
     def test_prelink_failure_preserves_previous_output_and_keeps_diagnostics(self):
         self.check_prelink_publication(fail=True)
 

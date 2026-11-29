@@ -1046,6 +1046,621 @@
       },
       "independent_client_uuids": 1,
       "evidence": "The hash of the upstream reviewed reference function was verified. At the same section offsets in UUID-identical clients the two targets correspond in both directions with matching fixup metadata. Normalized instruction sequence and the strings referenced by the function agree."
+    },
+    {
+      "original": "0xfffffe000ab84518",
+      "native_symbol": "_mach_continuous_time",
+      "original_sha256": "d81a6809f44fa6dc4b5926986d74ff6c7aeec7cd278ab31bae93d2b5b4d2a2da",
+      "original_size": 12,
+      "reference_original": "0xfffffe000acf4500",
+      "clients": {
+        "com.apple.driver.AppleARMWatchdogTimer": 1,
+        "com.apple.driver.AppleM2ScalerCSCDriver": 1,
+        "com.apple.driver.ApplePMGR": 1,
+        "com.apple.driver.IODARTFamily": 1,
+        "com.apple.filesystems.apfs": 1,
+        "com.apple.iokit.IOHIDFamily": 1,
+        "com.apple.iokit.IOMobileGraphicsFamily": 1
+      },
+      "evidence": "UUID-identical client fixups agree in both directions. The iPad reviewed body hash was checked; normalized function bodies and ordered literals match across donors. Compared 40 matching client(s) across the full filesets; source definition in osfmk/kern/clock.c.",
+      "review_run": "46219415249",
+      "source": [
+        "osfmk/kern/clock.c"
+      ]
+    },
+    {
+      "original": "0xfffffe000ac1f668",
+      "native_symbol": "_task_reference_external",
+      "original_sha256": "60c66b3bc6b437ab789c78350faa2444d65885dd1e17951a0ff32425d26368b5",
+      "original_size": 144,
+      "reference_original": "0xfffffe000ad8f628",
+      "clients": {
+        "com.apple.iokit.CoreAnalyticsFamily": 1,
+        "com.apple.iokit.IOGPUFamily": 1,
+        "com.apple.iokit.IOHIDFamily": 1,
+        "com.apple.iokit.IOReportFamily": 1,
+        "com.apple.iokit.IOSurface": 1
+      },
+      "evidence": "UUID-identical client fixups agree in both directions. The iPad reviewed body hash was checked; normalized function bodies and ordered literals match across donors. Compared 10 matching client(s) across the full filesets; source definition in osfmk/kern/task_ref.c.",
+      "review_run": "46219415249",
+      "source": [
+        "osfmk/kern/task_ref.c"
+      ]
+    },
+    {
+      "original": "0xfffffe000adbd294",
+      "native_symbol": "_vnode_authorize",
+      "original_sha256": "da33098f668bcc33fdd33354ac8ba38e81186ed911abea3318a08699b64fd504",
+      "original_size": 112,
+      "reference_original": "0xfffffe000af2cbd8",
+      "clients": {
+        "com.apple.filesystems.apfs": 1,
+        "com.apple.security.sandbox": 1
+      },
+      "evidence": "UUID-identical client fixups agree in both directions. The iPad reviewed body hash was checked; normalized function bodies and ordered literals match across donors. Compared 2 matching client(s) across the full filesets; source definition in bsd/vfs/vfs_subr.c.",
+      "review_run": "46219415249",
+      "source": [
+        "bsd/vfs/vfs_subr.c"
+      ]
+    },
+    {
+      "original": "0xfffffe000b0b7ed0",
+      "native_symbol": "_csproc_get_blob",
+      "original_sha256": "bc1b64120da9878a935f1415d853efa5f4b75b3eb0f07d9f9e75ad9cf4fe96a4",
+      "original_size": 148,
+      "reference_original": "0xfffffe000b226c14",
+      "clients": {
+        "com.apple.driver.AppleMobileFileIntegrity": 1,
+        "com.apple.security.sandbox": 1
+      },
+      "evidence": "UUID-identical client fixups agree in both directions. The iPad reviewed body hash was checked; normalized function bodies and ordered literals match across donors. Compared 3 matching client(s) across the full filesets; source definition in bsd/kern/kern_cs.c.",
+      "review_run": "46219415249",
+      "source": [
+        "bsd/kern/kern_cs.c"
+      ]
+    },
+    {
+      "original": "0xfffffe000b0b8544",
+      "native_symbol": "_csproc_get_platform_binary",
+      "original_sha256": "4306eb92eb0b6b340d78b83a81c93a7cd516bd6e62337f54ad1fb22455f95f58",
+      "original_size": 164,
+      "reference_original": "0xfffffe000b227288",
+      "clients": {
+        "com.apple.driver.AppleMobileFileIntegrity": 1,
+        "com.apple.security.sandbox": 1
+      },
+      "evidence": "UUID-identical client fixups agree in both directions. The iPad reviewed body hash was checked; normalized function bodies and ordered literals match across donors. Compared 2 matching client(s) across the full filesets; source definition in bsd/kern/kern_cs.c.",
+      "review_run": "46219415249",
+      "source": [
+        "bsd/kern/kern_cs.c"
+      ]
+    },
+    {
+      "original": "0xfffffe000b3522c4",
+      "native_symbol": "__ZN21IOSubMemoryDescriptor8redirectEP4taskb",
+      "original_sha256": "b31d41aec7a3b67f9e5d7d6ce0b847a747f6fd3db710090592cfd894197cd387",
+      "original_size": 104,
+      "reference_original": "0xfffffe000b4bf8fc",
+      "clients": {
+        "com.apple.iokit.IOGPUFamily": 1,
+        "com.apple.iokit.IOStorageFamily": 1
+      },
+      "evidence": "UUID-identical client fixups agree in both directions. The iPad reviewed body hash was checked; normalized function bodies and ordered literals match across donors. The independent no-reference native map agrees on the class, slot and implementation.",
+      "review_run": "46219415249",
+      "vtable_evidence": {
+        "original": "0xfffffe0007ebd2a8",
+        "symbol": "__ZTV21IOSubMemoryDescriptor",
+        "origin_method": "vtable-layout",
+        "slot": 31,
+        "slot_count": 38,
+        "diversity": 65334
+      }
+    },
+    {
+      "original": "0xfffffe000b35238c",
+      "native_symbol": "__ZN21IOSubMemoryDescriptor16getPreparationIDEv",
+      "original_sha256": "5d9d98bc6f4807c36a3927888361a5e405b808e9a973f92bb7f5d228e9937388",
+      "original_size": 128,
+      "reference_original": "0xfffffe000b4bf9c4",
+      "clients": {
+        "com.apple.iokit.IOGPUFamily": 1,
+        "com.apple.iokit.IOStorageFamily": 1
+      },
+      "evidence": "UUID-identical client fixups agree in both directions. The iPad reviewed body hash was checked; normalized function bodies and ordered literals match across donors. The independent no-reference native map agrees on the class, slot and implementation.",
+      "review_run": "46219415249",
+      "vtable_evidence": {
+        "original": "0xfffffe0007ebd2a8",
+        "symbol": "__ZTV21IOSubMemoryDescriptor",
+        "origin_method": "vtable-layout",
+        "slot": 20,
+        "slot_count": 38,
+        "diversity": 40511
+      }
+    },
+    {
+      "original": "0xfffffe000b386340",
+      "native_symbol": "__ZN17IOSharedDataQueue16initWithCapacityEj",
+      "original_sha256": "c29a8875e6ee6ab540f949cd561ebf568845f0708f61e8f8a50cc6f36a814ca9",
+      "original_size": 368,
+      "reference_original": "0xfffffe000b4f392c",
+      "clients": {
+        "com.apple.iokit.IOHIDFamily": 3
+      },
+      "evidence": "UUID-identical client fixups agree in both directions. The iPad reviewed body hash was checked; normalized function bodies and ordered literals match across donors. The independent no-reference native map agrees on the class, slot and implementation.",
+      "review_run": "46219415249",
+      "vtable_evidence": {
+        "original": "0xfffffe0007ec62a0",
+        "symbol": "__ZTV17IOSharedDataQueue",
+        "origin_method": "vtable-layout",
+        "slot": 16,
+        "slot_count": 23,
+        "diversity": 42061
+      }
+    },
+    {
+      "original": "0xfffffe000ac10874",
+      "native_symbol": "_task_is_privileged",
+      "original_sha256": "3432f29aac3e853b6e0d7137fc4847657d9090733766ec83091d1194104842e8",
+      "original_size": 12,
+      "reference_original": "0xfffffe000ad80834",
+      "clients": {
+        "com.apple.security.sandbox": 1
+      },
+      "evidence": "UUID-identical client fixups agree in both directions. The iPad reviewed body hash was checked; normalized function bodies and ordered literals match across donors. Compared 1 matching client(s) across the full filesets; source definition in osfmk/kern/task.c.",
+      "review_run": "46219415249",
+      "source": [
+        "osfmk/kern/task.c"
+      ]
+    },
+    {
+      "original": "0xfffffe000ac1277c",
+      "native_symbol": "_task_set_cs_auxiliary_info",
+      "original_sha256": "9a93d02a35e12565a488fa7ef3b04a2dfb1649e744cc6763fdbfc8cd4841b30c",
+      "original_size": 32,
+      "reference_original": "0xfffffe000ad8273c",
+      "clients": {
+        "com.apple.driver.AppleMobileFileIntegrity": 1
+      },
+      "evidence": "UUID-identical client fixups agree in both directions. The iPad reviewed body hash was checked; normalized function bodies and ordered literals match across donors. Compared 1 matching client(s) across the full filesets; source definition in osfmk/kern/task.c.",
+      "review_run": "46219415249",
+      "source": [
+        "osfmk/kern/task.c"
+      ]
+    },
+    {
+      "original": "0xfffffe000ac4bd40",
+      "native_symbol": "_get_task_pidsuspended",
+      "original_sha256": "8d9d5229bb16beb4bde6c314115f5f8b3200d9140c9c9eb729fa5f5159dbd1e9",
+      "original_size": 16,
+      "reference_original": "0xfffffe000adbbc24",
+      "clients": {
+        "com.apple.iokit.IOHIDFamily": 1
+      },
+      "evidence": "UUID-identical client fixups agree in both directions. The iPad reviewed body hash was checked; normalized function bodies and ordered literals match across donors. Compared 2 matching client(s) across the full filesets; source definition in osfmk/kern/bsd_kern.c.",
+      "review_run": "46219415249",
+      "source": [
+        "osfmk/kern/bsd_kern.c"
+      ]
+    },
+    {
+      "original": "0xfffffe000b0b810c",
+      "native_symbol": "_csblob_get_auxiliary_info",
+      "original_sha256": "b1dd9ff5da120675b30fe49ec40f25bc388cdcc25b41e78970f2afa692ec8278",
+      "original_size": 12,
+      "reference_original": "0xfffffe000b226e50",
+      "clients": {
+        "com.apple.driver.AppleMobileFileIntegrity": 1
+      },
+      "evidence": "UUID-identical client fixups agree in both directions. The iPad reviewed body hash was checked; normalized function bodies and ordered literals match across donors. Compared 1 matching client(s) across the full filesets; source definition in bsd/kern/kern_cs.c.",
+      "review_run": "46219415249",
+      "source": [
+        "bsd/kern/kern_cs.c"
+      ]
+    },
+    {
+      "original": "0xfffffe000b0b81bc",
+      "native_symbol": "_csblob_os_entitlements_set",
+      "original_sha256": "05ac7b80fe3885232a35b7ca81208b3a2c32902854d78134e208573a97af6090",
+      "original_size": 108,
+      "reference_original": "0xfffffe000b226f00",
+      "clients": {
+        "com.apple.driver.AppleMobileFileIntegrity": 1
+      },
+      "evidence": "UUID-identical client fixups agree in both directions. The iPad reviewed body hash was checked; normalized function bodies and ordered literals match across donors. Compared 1 matching client(s) across the full filesets; source definition in bsd/kern/kern_cs.c.",
+      "review_run": "46219415249",
+      "source": [
+        "bsd/kern/kern_cs.c"
+      ]
+    },
+    {
+      "original": "0xfffffe000b0b8228",
+      "native_symbol": "_csblob_os_entitlements_copy",
+      "original_sha256": "6065c9bb1851703369b5919a351e53c39394d2c3e0518baa77eb6c4ef00331d8",
+      "original_size": 120,
+      "reference_original": "0xfffffe000b226f6c",
+      "clients": {
+        "com.apple.driver.AppleMobileFileIntegrity": 1
+      },
+      "evidence": "UUID-identical client fixups agree in both directions. The iPad reviewed body hash was checked; normalized function bodies and ordered literals match across donors. Compared 1 matching client(s) across the full filesets; source definition in bsd/kern/kern_cs.c.",
+      "review_run": "46219415249",
+      "source": [
+        "bsd/kern/kern_cs.c"
+      ]
+    },
+    {
+      "original": "0xfffffe000b0b82a0",
+      "native_symbol": "_csblob_os_entitlements_get",
+      "original_sha256": "1ecc214dee130bb7a58957a3be0129b27e0fab4b059ea7e9d6086dce595bb06b",
+      "original_size": 40,
+      "reference_original": "0xfffffe000b226fe4",
+      "clients": {
+        "com.apple.driver.AppleMobileFileIntegrity": 1
+      },
+      "evidence": "UUID-identical client fixups agree in both directions. The iPad reviewed body hash was checked; normalized function bodies and ordered literals match across donors. Compared 1 matching client(s) across the full filesets; source definition in bsd/kern/kern_cs.c.",
+      "review_run": "46219415249",
+      "source": [
+        "bsd/kern/kern_cs.c"
+      ]
+    },
+    {
+      "original": "0xfffffe000b0b8bb4",
+      "native_symbol": "_csfg_get_teamid",
+      "original_sha256": "114561705c473e70a9134a2bafa99568433a1dd174026a0ab2ec9ea0bf14b94e",
+      "original_size": 272,
+      "reference_original": "0xfffffe000b2278f8",
+      "clients": {
+        "com.apple.driver.AppleMobileFileIntegrity": 1
+      },
+      "evidence": "UUID-identical client fixups agree in both directions. The iPad reviewed body hash was checked; normalized function bodies and ordered literals match across donors. Compared 1 matching client(s) across the full filesets; source definition in bsd/kern/kern_cs.c.",
+      "review_run": "46219415249",
+      "source": [
+        "bsd/kern/kern_cs.c"
+      ]
+    },
+    {
+      "original": "0xfffffe000b0b8fac",
+      "native_symbol": "_csproc_get_platform_identifier",
+      "original_sha256": "cb6155dff41c46bceb27dec0da829d6e53d619e10afdc92e4530719e2011ded5",
+      "original_size": 120,
+      "reference_original": "0xfffffe000b227cf0",
+      "clients": {
+        "com.apple.driver.AppleMobileFileIntegrity": 1
+      },
+      "evidence": "UUID-identical client fixups agree in both directions. The iPad reviewed body hash was checked; normalized function bodies and ordered literals match across donors. Compared 1 matching client(s) across the full filesets; source definition in bsd/kern/kern_cs.c.",
+      "review_run": "46219415249",
+      "source": [
+        "bsd/kern/kern_cs.c"
+      ]
+    },
+    {
+      "original": "0xfffffe000b0f4da0",
+      "native_symbol": "_proc_getcdhash_with_length",
+      "original_sha256": "54dbe64d2ba8469c17fc3a39354593c98dc6b3277ebcdad8d58489a41e947dfc",
+      "original_size": 248,
+      "reference_original": "0xfffffe000b263a90",
+      "clients": {
+        "com.apple.driver.AppleMobileFileIntegrity": 1
+      },
+      "evidence": "UUID-identical client fixups agree in both directions. The iPad reviewed body hash was checked; normalized function bodies and ordered literals match across donors. Compared 1 matching client(s) across the full filesets; source definition in bsd/kern/kern_proc.c.",
+      "review_run": "46219415249",
+      "source": [
+        "bsd/kern/kern_proc.c"
+      ]
+    },
+    {
+      "original": "0xfffffe000b0fb468",
+      "native_symbol": "_proc_get_syscall_filter_mask",
+      "original_sha256": "05e8dc3f757f57f5bad48f2f37c9a56c12dfbfbf4c531feb1274d7d721ead578",
+      "original_size": 236,
+      "reference_original": "0xfffffe000b26a158",
+      "clients": {
+        "com.apple.security.sandbox": 1
+      },
+      "evidence": "UUID-identical client fixups agree in both directions. The iPad reviewed body hash was checked; normalized function bodies and ordered literals match across donors. Compared 1 matching client(s) across the full filesets; source definition in bsd/kern/kern_proc.c.",
+      "review_run": "46219415249",
+      "source": [
+        "bsd/kern/kern_proc.c"
+      ]
+    },
+    {
+      "original": "0xfffffe000b268fe0",
+      "native_symbol": "__ZN7OSArray12removeObjectEj",
+      "original_sha256": "18c46fd2591ba6f4fb3c4b6b5ed6780dded22e3ca7e0f63a7b40ae9e0b864ac8",
+      "original_size": 404,
+      "reference_original": "0xfffffe000b3d679c",
+      "clients": {
+        "com.apple.iokit.IOAVFamily": 1
+      },
+      "evidence": "UUID-identical client fixups agree in both directions. The iPad reviewed body hash was checked; normalized function bodies and ordered literals match across donors. The independent no-reference native map agrees on the class, slot and implementation.",
+      "review_run": "46219415249",
+      "vtable_evidence": {
+        "original": "0xfffffe0007eb2b00",
+        "symbol": "__ZTV7OSArray",
+        "origin_method": "metaclass-vtable",
+        "slot": 33,
+        "slot_count": 38,
+        "diversity": 16459
+      }
+    },
+    {
+      "original": "0xfffffe000b26a064",
+      "native_symbol": "__ZNK7OSArray9isEqualToEPK15OSMetaClassBase",
+      "original_sha256": "6062aeb1228d6b8878d15ed2dde28cb3b33e7e001c57cd2f9af7efcdf795e6fd",
+      "original_size": 168,
+      "reference_original": "0xfffffe000b3d7820",
+      "clients": {
+        "com.apple.iokit.IOAVFamily": 1
+      },
+      "evidence": "UUID-identical client fixups agree in both directions. The iPad reviewed body hash was checked; normalized function bodies and ordered literals match across donors. The independent no-reference native map agrees on the class, slot and implementation.",
+      "review_run": "46219415249",
+      "vtable_evidence": {
+        "original": "0xfffffe0007eb2b00",
+        "symbol": "__ZTV7OSArray",
+        "origin_method": "metaclass-vtable",
+        "slot": 8,
+        "slot_count": 38,
+        "diversity": 64628
+      }
+    },
+    {
+      "original": "0xfffffe000b2a0d9c",
+      "native_symbol": "__ZN5OSSet15flushCollectionEv",
+      "original_sha256": "428ca9a41bfb94c4b82f6e209b82dbd8e10f3963aa51a5441545dfe85efe2281",
+      "original_size": 80,
+      "reference_original": "0xfffffe000b40e540",
+      "clients": {
+        "com.apple.iokit.IOAVFamily": 1
+      },
+      "evidence": "UUID-identical client fixups agree in both directions. The iPad reviewed body hash was checked; normalized function bodies and ordered literals match across donors. The independent no-reference native map agrees on the class, slot and implementation.",
+      "review_run": "46219415249",
+      "vtable_evidence": {
+        "original": "0xfffffe0007eb4610",
+        "symbol": "__ZTV5OSSet",
+        "origin_method": "metaclass-vtable",
+        "slot": 23,
+        "slot_count": 38,
+        "diversity": 10099
+      }
+    },
+    {
+      "original": "0xfffffe000b2a0f98",
+      "native_symbol": "__ZNK5OSSet9isEqualToEPK15OSMetaClassBase",
+      "original_sha256": "76aa1fb88721d5a5161318c22ac9527ae2b88df9e99096c1c0d4adc00efe5587",
+      "original_size": 168,
+      "reference_original": "0xfffffe000b40e73c",
+      "clients": {
+        "com.apple.iokit.IOAVFamily": 1
+      },
+      "evidence": "UUID-identical client fixups agree in both directions. The iPad reviewed body hash was checked; normalized function bodies and ordered literals match across donors. The independent no-reference native map agrees on the class, slot and implementation.",
+      "review_run": "46219415249",
+      "vtable_evidence": {
+        "original": "0xfffffe0007eb4610",
+        "symbol": "__ZTV5OSSet",
+        "origin_method": "metaclass-vtable",
+        "slot": 8,
+        "slot_count": 38,
+        "diversity": 64628
+      }
+    },
+    {
+      "original": "0xfffffe000b2a1050",
+      "native_symbol": "__ZNK5OSSet9serializeEP11OSSerialize",
+      "original_sha256": "b094b78e88e9e0c49b5be94fb8283342d84969122e906888354c8eb7d001036c",
+      "original_size": 344,
+      "reference_original": "0xfffffe000b40e7f4",
+      "clients": {
+        "com.apple.iokit.IOAVFamily": 1
+      },
+      "evidence": "UUID-identical client fixups agree in both directions. The iPad reviewed body hash was checked; normalized function bodies and ordered literals match across donors. The independent no-reference native map agrees on the class, slot and implementation.",
+      "review_run": "46219415249",
+      "vtable_evidence": {
+        "original": "0xfffffe0007eb4610",
+        "symbol": "__ZTV5OSSet",
+        "origin_method": "metaclass-vtable",
+        "slot": 6,
+        "slot_count": 38,
+        "diversity": 35241
+      }
+    },
+    {
+      "original": "0xfffffe000b331bb0",
+      "native_symbol": "__ZN13IOCommandGate6enableEv",
+      "original_sha256": "d878336857264b23ebaf3df0c03e539a8cf3e960a07994d9e0d2cfebb8d18022",
+      "original_size": 204,
+      "reference_original": "0xfffffe000b49f1f4",
+      "clients": {
+        "com.apple.iokit.IOAVFamily": 1
+      },
+      "evidence": "UUID-identical client fixups agree in both directions. The iPad reviewed body hash was checked; normalized function bodies and ordered literals match across donors. The independent no-reference native map agrees on the class, slot and implementation.",
+      "review_run": "46219415249",
+      "vtable_evidence": {
+        "original": "0xfffffe0007ebb068",
+        "symbol": "__ZTV13IOCommandGate",
+        "origin_method": "metaclass-vtable",
+        "slot": 22,
+        "slot_count": 35,
+        "diversity": 39702
+      }
+    },
+    {
+      "original": "0xfffffe000b331e60",
+      "native_symbol": "__ZN13IOCommandGate4freeEv",
+      "original_sha256": "478722a855256439c3d61eb1b5784635607021f121b0cba5f4a5ff958e3a25fb",
+      "original_size": 84,
+      "reference_original": "0xfffffe000b49f4a4",
+      "clients": {
+        "com.apple.iokit.IOAVFamily": 1
+      },
+      "evidence": "UUID-identical client fixups agree in both directions. The iPad reviewed body hash was checked; normalized function bodies and ordered literals match across donors. The independent no-reference native map agrees on the class, slot and implementation.",
+      "review_run": "46219415249",
+      "vtable_evidence": {
+        "original": "0xfffffe0007ebb068",
+        "symbol": "__ZTV13IOCommandGate",
+        "origin_method": "metaclass-vtable",
+        "slot": 14,
+        "slot_count": 35,
+        "diversity": 60869
+      }
+    },
+    {
+      "original": "0xfffffe000b336310",
+      "native_symbol": "__ZN18IOTimerEventSource10setTimeoutEjyy",
+      "original_sha256": "452624f62e4a6de1da4d896d9f06bac69867c00bec9930f94cec16525df33e14",
+      "original_size": 116,
+      "reference_original": "0xfffffe000b4a3954",
+      "clients": {
+        "com.apple.iokit.IOAVFamily": 1
+      },
+      "evidence": "UUID-identical client fixups agree in both directions. The iPad reviewed body hash was checked; normalized function bodies and ordered literals match across donors. The independent no-reference native map agrees on the class, slot and implementation.",
+      "review_run": "46219415249",
+      "vtable_evidence": {
+        "original": "0xfffffe0007ebb908",
+        "symbol": "__ZTV18IOTimerEventSource",
+        "origin_method": "vtable-layout",
+        "slot": 41,
+        "slot_count": 43,
+        "diversity": 41656
+      }
+    },
+    {
+      "original": "0xfffffe000b336d38",
+      "native_symbol": "__ZN18IOTimerEventSource11setWorkLoopEP10IOWorkLoop",
+      "original_sha256": "b5bd5cc51dc45c4b6f6df0b6184674a88a225eacfd9e33591b640e9b80b22f3c",
+      "original_size": 160,
+      "reference_original": "0xfffffe000b4a437c",
+      "clients": {
+        "com.apple.iokit.IOAVFamily": 1
+      },
+      "evidence": "UUID-identical client fixups agree in both directions. The iPad reviewed body hash was checked; normalized function bodies and ordered literals match across donors. The independent no-reference native map agrees on the class, slot and implementation.",
+      "review_run": "46219415249",
+      "vtable_evidence": {
+        "original": "0xfffffe0007ebb908",
+        "symbol": "__ZTV18IOTimerEventSource",
+        "origin_method": "vtable-layout",
+        "slot": 17,
+        "slot_count": 43,
+        "diversity": 45898
+      }
+    },
+    {
+      "original": "0xfffffe000b336dd8",
+      "native_symbol": "__ZN18IOTimerEventSource12checkForWorkEv",
+      "original_sha256": "cf4502445c963b91d2ed55403f1fad9594fb67d4bf7c34ed84371970bc38cc52",
+      "original_size": 88,
+      "reference_original": "0xfffffe000b4a441c",
+      "clients": {
+        "com.apple.iokit.IOAVFamily": 1
+      },
+      "evidence": "UUID-identical client fixups agree in both directions. The iPad reviewed body hash was checked; normalized function bodies and ordered literals match across donors. The independent no-reference native map agrees on the class, slot and implementation.",
+      "review_run": "46219415249",
+      "vtable_evidence": {
+        "original": "0xfffffe0007ebb908",
+        "symbol": "__ZTV18IOTimerEventSource",
+        "origin_method": "vtable-layout",
+        "slot": 16,
+        "slot_count": 43,
+        "diversity": 9038
+      }
+    },
+    {
+      "original": "0xfffffe000b3524dc",
+      "native_symbol": "__ZN21IOSubMemoryDescriptor4freeEv",
+      "original_sha256": "af76d5e77df7a29ec91c6b16e7d8a2d02698203cba18dec8b6b226b175e42b21",
+      "original_size": 84,
+      "reference_original": "0xfffffe000b4bfb14",
+      "clients": {
+        "com.apple.iokit.IOGPUFamily": 1
+      },
+      "evidence": "UUID-identical client fixups agree in both directions. The iPad reviewed body hash was checked; normalized function bodies and ordered literals match across donors. The independent no-reference native map agrees on the class, slot and implementation.",
+      "review_run": "46219415249",
+      "vtable_evidence": {
+        "original": "0xfffffe0007ebd2a8",
+        "symbol": "__ZTV21IOSubMemoryDescriptor",
+        "origin_method": "vtable-layout",
+        "slot": 14,
+        "slot_count": 38,
+        "diversity": 60869
+      }
+    },
+    {
+      "original": "0xfffffe000b35b218",
+      "native_symbol": "__ZNK5IOCPU19serializePropertiesEP11OSSerialize",
+      "original_sha256": "49d1e76b881dd6b4adb868582b7836f8d691c36aff50461032833a3169db2e2c",
+      "original_size": 188,
+      "reference_original": "0xfffffe000b4c8844",
+      "clients": {
+        "com.apple.driver.AppleARMPlatform": 1
+      },
+      "evidence": "UUID-identical client fixups agree in both directions. The iPad reviewed body hash was checked; normalized function bodies and ordered literals match across donors. The independent no-reference native map agrees on the class, slot and implementation.",
+      "review_run": "46219415249",
+      "vtable_evidence": {
+        "original": "0xfffffe0007ec0310",
+        "symbol": "__ZTV5IOCPU",
+        "origin_method": "metaclass-vtable",
+        "slot": 43,
+        "slot_count": 184,
+        "diversity": 215
+      }
+    },
+    {
+      "original": "0xfffffe000b35b2d4",
+      "native_symbol": "__ZNK5IOCPU11getPropertyEPK8OSSymbol",
+      "original_sha256": "0f4d332442f6e22a9155ef06ce9d916474709fc489c0cf7e496bb001aa939a20",
+      "original_size": 20,
+      "reference_original": "0xfffffe000b4c8900",
+      "clients": {
+        "com.apple.driver.AppleARMPlatform": 1
+      },
+      "evidence": "UUID-identical client fixups agree in both directions. The iPad reviewed body hash was checked; normalized function bodies and ordered literals match across donors. The independent no-reference native map agrees on the class, slot and implementation.",
+      "review_run": "46219415249",
+      "vtable_evidence": {
+        "original": "0xfffffe0007ec0310",
+        "symbol": "__ZTV5IOCPU",
+        "origin_method": "metaclass-vtable",
+        "slot": 33,
+        "slot_count": 184,
+        "diversity": 33515
+      }
+    },
+    {
+      "original": "0xfffffe000b35b2e8",
+      "native_symbol": "__ZN5IOCPU11setPropertyEPK8OSSymbolP8OSObject",
+      "original_sha256": "f4c1ff32d13c2f73696563065ae10083994210f9eabadfc1469f3345b323a9da",
+      "original_size": 20,
+      "reference_original": "0xfffffe000b4c8914",
+      "clients": {
+        "com.apple.driver.AppleARMPlatform": 1
+      },
+      "evidence": "UUID-identical client fixups agree in both directions. The iPad reviewed body hash was checked; normalized function bodies and ordered literals match across donors. The independent no-reference native map agrees on the class, slot and implementation.",
+      "review_run": "46219415249",
+      "vtable_evidence": {
+        "original": "0xfffffe0007ec0310",
+        "symbol": "__ZTV5IOCPU",
+        "origin_method": "metaclass-vtable",
+        "slot": 23,
+        "slot_count": 184,
+        "diversity": 17784
+      }
+    },
+    {
+      "original": "0xfffffe000b36e0f8",
+      "native_symbol": "__ZN21IOInterruptController15enableInterruptEP9IOServicei",
+      "original_sha256": "ac864c76aa5d948d7ff18e0fa381c85640cab245582b1297ee6fc6db4b850846",
+      "original_size": 280,
+      "reference_original": "0xfffffe000b4db6e0",
+      "clients": {
+        "com.apple.driver.AppleARMPlatform": 1
+      },
+      "evidence": "UUID-identical client fixups agree in both directions. The iPad reviewed body hash was checked; normalized function bodies and ordered literals match across donors. The independent no-reference native map agrees on the class, slot and implementation.",
+      "review_run": "46219415249",
+      "vtable_evidence": {
+        "original": "0xfffffe0007ec49b8",
+        "symbol": "__ZTV21IOInterruptController",
+        "origin_method": "metaclass-vtable",
+        "slot": 171,
+        "slot_count": 185,
+        "diversity": 60910
+      }
     }
   ],
   "data": [

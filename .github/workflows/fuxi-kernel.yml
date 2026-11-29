@@ -24,7 +24,8 @@ jobs:
             /fuxi-kernel-inputs.zip
             /.github/scripts/check-fuxi-crypto.py
             /.github/scripts/report-reviewed.py
-            /.github/scripts/compare-release.py
+            /scripts/unixnu/kernel.py
+            /.github/scripts/trace-release-vtables.py
             /.github/scripts/check-vnode-layout.py
             /.github/fuxi/fileset-fuxi-24A446-symbols.json
           sparse-checkout-cone-mode: false
@@ -42,10 +43,11 @@ jobs:
       - name: Verify the input archive and select Xcode
         run: |
           set -eu
-          echo 'd5bd03bc38ee6e15896512127e9d6e35af63d443c52265123757ab6aa796eeb1  inputs/fuxi-kernel-inputs.zip' | shasum -a 256 -c -
+          echo 'd5a234dd4b6c9359b70545c187bc9c1a1658ac1364d4503fe3fc4171a5f596ca  inputs/fuxi-kernel-inputs.zip' | shasum -a 256 -c -
           mkdir -p device "core/profiles/os/$PROFILE" results
           unzip -q inputs/fuxi-kernel-inputs.zip -d device
           cp -R "device/os-profiles/$PROFILE/." "core/profiles/os/$PROFILE/"
+          install -m 0644 inputs/scripts/unixnu/kernel.py core/scripts/unixnu/kernel.py
           xcodebuild -version
           xcrun --sdk iphoneos clang --version
           printf '%s\n' 'struct test { void * __ptrauth(2, 1, 123, "authenticates-null-values") field; };' |
@@ -72,8 +74,8 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          install -m 0644 ../inputs/.github/fuxi/fileset-fuxi-24A446-symbols.json kits/XnuPrelink/fixtures/
-          cmp ../inputs/.github/fuxi/fileset-fuxi-24A446-symbols.json "out/fuxi/$PROFILE/fuxi/tree/kits/XnuPrelink/fixtures/fileset-fuxi-24A446-symbols.json"
+          mkdir -p .github/fuxi
+          install -m 0644 ../inputs/.github/fuxi/fileset-fuxi-24A446-symbols.json .github/fuxi/
           python3 ../inputs/.github/scripts/check-vnode-layout.py
           ./unixnu prelink -D "$UNIXNU_DEVICE" 2>&1 | tee ../results/prelink-driver.log
           python3 ../inputs/.github/scripts/check-fuxi-crypto.py fileset
@@ -84,16 +86,12 @@ jobs:
           if [[ -f "out/fuxi/$PROFILE/fuxi/kernel/kernel.map.json" ]]; then
             python3 ../inputs/.github/scripts/report-reviewed.py
           fi
-      - name: Compare unresolved bindings with the RELEASE reference
-        if: ${{ !cancelled() && steps.strict.outcome == 'failure' }}
+      - name: Trace the previous 18 vtable losses
+        if: ${{ !cancelled() && (steps.strict.outcome == 'success' || steps.strict.outcome == 'failure') }}
         working-directory: core
         run: |
-          set -euo pipefail
-          if ! python3 ../inputs/.github/scripts/compare-release.py 2>&1 | tee ../results/release-driver.log; then
-            for log in out/fuxi/"$PROFILE"/fuxi/tree/build/xnu/fileset-reference/lto-*/lto-build.log; do
-              if [[ -f "$log" ]]; then tail -n 160 "$log" >> ../results/release-driver.log; fi
-            done
-            exit 1
+          if [[ -f "out/fuxi/$PROFILE/fuxi/kernel/kernel.map.json" ]]; then
+            python3 ../inputs/.github/scripts/trace-release-vtables.py
           fi
       - name: Gather build logs and mapping result
         if: always()

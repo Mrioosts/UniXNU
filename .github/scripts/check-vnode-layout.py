@@ -32,7 +32,7 @@ def main():
         raise ValueError("Native build record does not match the prelink input")
     image = Image(raw)
     fixups = image.fixups()
-    fixture = Path("kits/XnuPrelink/fixtures/fileset-fuxi-24A446-symbols.json")
+    fixture = Path(".github/fuxi/fileset-fuxi-24A446-symbols.json")
     rules = json.loads(fixture.read_text())
     targets = {e["native_symbol"]: set() for e in rules["data"] if "vnode_layout" in e}
     for address, names in image.symbols().items():
