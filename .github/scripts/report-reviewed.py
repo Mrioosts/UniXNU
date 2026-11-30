@@ -1,5 +1,6 @@
 """Summarize the reviewed fuxi ABI targets against this run's actual native executable."""
 import hashlib
+from collections import Counter, defaultdict
 import json
 import os
 import sys
@@ -54,16 +55,21 @@ def main():
     failed = location / "kernel.failed.json"
     record = json.loads((failed if failed.exists() else location / "kernel.json").read_text())
     if record.get("inputs") == mapping["inputs"] and "missing" in record:
-        missing = record["missing"]
-        summary.update(remaining_targets=len({a for group in missing.values() for a in group}),
-                       remaining_references=sum(sum(group.values()) for group in missing.values()),
+        remaining = defaultdict(Counter)
+        for kind in ("missing", "stubbed"):
+            groups = record[kind]
+            summary[kind + "_references"] = sum(sum(g.values()) for g in groups.values())
+            for owner, group in groups.items():
+                remaining[owner].update(group)
+        summary.update(remaining_targets=len({a for group in remaining.values() for a in group}),
+                       remaining_references=sum(sum(group.values()) for group in remaining.values()),
                        remaining_by_kext={k: {"targets": len(g), "references": sum(g.values())}
-                                          for k, g in missing.items()})
+                                          for k, g in remaining.items()})
     (results / "reviewed-abi.json").write_text(json.dumps(summary, indent=2) + "\n")
     print(f"{summary['bound']} of {summary['reviewed']} reviewed symbols match their native definitions")
     if "remaining_targets" in summary:
-        print(f"Strict prelink: {summary['remaining_targets']} remaining targets, "
-              f"{summary['remaining_references']} references")
+        print(f"Prelink: {summary['remaining_targets']} remaining targets, "
+              f"{summary['missing_references']} missing and {summary['stubbed_references']} stubbed references")
 
 
     if summary["bound"] != summary["reviewed"]:

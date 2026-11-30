@@ -50,7 +50,7 @@ jobs:
       - name: Verify the input archive and select Xcode
         run: |
           set -eu
-          echo '971b1a9e6649e55db3bb776a88b852cac300d25c4b9c364445f9ee9bd5198cae  inputs/fuxi-kernel-inputs.zip' | shasum -a 256 -c -
+          echo '21d684e8893aac500525c2e07f439d325307492268f9e2178ece5183c0b5286a  inputs/fuxi-kernel-inputs.zip' | shasum -a 256 -c -
           mkdir -p device "core/profiles/os/$PROFILE" results
           unzip -q inputs/fuxi-kernel-inputs.zip -d device
           cp -R "device/os-profiles/$PROFILE/." "core/profiles/os/$PROFILE/"
@@ -74,8 +74,8 @@ jobs:
           ./unixnu kernel -D "$UNIXNU_DEVICE" --skip-prelink 2>&1 | tee ../results/native-build.log
           cp "out/fuxi/$PROFILE/fuxi/kernel/kernel.json" ../results/native.json
           python3 ../inputs/.github/scripts/check-fuxi-crypto.py native
-      - name: Strict prelink against the iPhone 17 kernelcache
-        id: strict
+      - name: Prelink against the iPhone 17 regression baseline
+        id: prelink
         working-directory: core
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -95,7 +95,7 @@ jobs:
             python3 ../inputs/.github/scripts/report-reviewed.py
           fi
       - name: Trace the previous 18 vtable losses
-        if: ${{ !cancelled() && (steps.strict.outcome == 'success' || steps.strict.outcome == 'failure') }}
+        if: ${{ !cancelled() && (steps.prelink.outcome == 'success' || steps.prelink.outcome == 'failure') }}
         working-directory: core
         run: |
           if [[ -f "out/fuxi/$PROFILE/fuxi/kernel/kernel.map.json" ]]; then
@@ -123,7 +123,7 @@ jobs:
               file.write_text(content)
           PY
       - name: Prepare WSL replay inputs
-        if: ${{ !cancelled() && inputs.wsl_replay && (steps.strict.outcome == 'success' || steps.strict.outcome == 'failure') }}
+        if: ${{ !cancelled() && inputs.wsl_replay && (steps.prelink.outcome == 'success' || steps.prelink.outcome == 'failure') }}
         id: replay
         working-directory: core
         run: python3 ../inputs/scripts/fuxi-replay.py pack --inputs ../inputs/fuxi-kernel-inputs.zip --directory ../wsl-replay

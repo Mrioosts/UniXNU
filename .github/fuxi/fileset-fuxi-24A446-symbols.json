@@ -1737,6 +1737,201 @@
       "original_sha256": "6093fdd3d959ebd2e704ba0b530470ceee27b3b2f81d673ccc8cdddeed17b8da",
       "original_size": 12,
       "evidence": "Both donors have the reviewed three-instruction 32-bit proc field read at +0x24. They resolve the same client slot. The following paired proc_sessionid and the source order and return type in kern_proc.c distinguish the getter from the other equal shapes."
+    },
+    {
+      "original": "0xfffffe000ab8c41c",
+      "native_symbol": "_kdp_register_callout",
+      "clients": {
+        "com.apple.driver.AppleARMPlatform": 1
+      },
+      "review_run": "wsl-b20add1b",
+      "reference_original": "0xfffffe000acfc3a4",
+      "original_sha256": "2896b78e66f45b5630a47fc10764ed02e4b041fd2d9c96ad7b25dcd7e924e483",
+      "original_size": 100,
+      "evidence": "The iPad reviewed 25-instruction shape and AppleARMPlatform import slot agree. The phone and native bodies allocate a 32-byte record, save fn and arg at +8 and +24, clear +16 and insert it into the callout list. Both source-built binaries access _kdp_callout_list."
+    },
+    {
+      "original": "0xfffffe000ad4daf8",
+      "native_symbol": "_ml_arm_sleep",
+      "clients": {
+        "com.apple.driver.AppleARMPlatform": 1
+      },
+      "review_run": "wsl-b20add1b",
+      "reference_original": "0xfffffe000aebcc3c",
+      "original_sha256": "fea6360aae027a466f8c0d4e735e8e51537ef3aa64c065a4690e86e3d01fab84",
+      "original_size": 352,
+      "evidence": "The only RELEASE function between cpu_cluster_id and cpu_machine_idle_init has the same sleep token 0x50535553, per-CPU timebase comparison loop and clock-sum store as the phone. The store feeds the independently checked wake-time getter; the DEVELOPMENT body references _wake_abstime and calls _arm64_prepare_for_sleep."
+    },
+    {
+      "original": "0xfffffe000ad4eda8",
+      "native_symbol": "_cpu_number",
+      "clients": {
+        "com.apple.driver.AppleARMPlatform": 1,
+        "com.apple.driver.AppleARMWatchdogTimer": 1
+      },
+      "review_run": "wsl-b20add1b",
+      "reference_original": "0xfffffe000aebdee4",
+      "original_sha256": "7a19bae6d03d743d2533c0a4a80daae82d83cc1f203fead056edf43aaab50ae4",
+      "original_size": 16,
+      "evidence": "The only such complete body in the phone reads TPIDR_EL1 and returns the 16-bit per-thread CPU number. RELEASE has the same four instructions with its own thread field displacement and DEVELOPMENT reads a halfword from current_thread(). AppleARMPlatform and AppleARMWatchdogTimer both import this entry, between cpu_to_processor and the verified wake-time getter."
+    },
+    {
+      "original": "0xfffffe000ad4edb8",
+      "native_symbol": "_ml_get_wake_timebase",
+      "clients": {
+        "com.apple.driver.AppleARMPlatform": 1
+      },
+      "review_run": "wsl-b20add1b",
+      "reference_original": "0xfffffe000aebdef4",
+      "original_sha256": "9c97f377a40b89c1e3d3ae10bb4f912c9957d14ce7a1b8a30dcf0d8796308b0d",
+      "original_size": 16,
+      "evidence": "This leaf returns the 64-bit global written by the clock-sum path in ml_arm_sleep and referenced by the separately mapped cpu_timebase_init. The RELEASE and DEVELOPMENT getters both read _wake_abstime; linked client slots agree across the donors."
+    },
+    {
+      "original": "0xfffffe000abfdf74",
+      "native_symbol": "_sched_enable_acc_rail",
+      "clients": {
+        "com.apple.driver.ApplePMGR": 1
+      },
+      "review_run": "wsl-b20add1b",
+      "reference_original": "0xfffffe000ad6df18",
+      "original_sha256": "a5cbf6776f6d9fb965cf4375d3b6d5c4c6c99ea6968754b5201d419201663cbf",
+      "original_size": 748,
+      "evidence": "The ApplePMGR routine takes the update-powered-cores path under the scheduler lock and then flushes the pulled-thread queue. RELEASE calls both sched_update_powered_cores_drops_lock and pulled_thread_queue_flush in that order; DEVELOPMENT has the same named calls. This distinguishes enable from its adjacent disable routine."
+    },
+    {
+      "original": "0xfffffe000abfe260",
+      "native_symbol": "_sched_disable_acc_rail",
+      "clients": {
+        "com.apple.driver.ApplePMGR": 1
+      },
+      "review_run": "wsl-b20add1b",
+      "reference_original": "0xfffffe000ad6e204",
+      "original_sha256": "2af7900ed54613b2e85c1c723fd69d37e6bd621b57deaa4f6c9e8468802083f5",
+      "original_size": 860,
+      "evidence": "The partner ApplePMGR routine contains the thread_wakeup_thread assertion and lock/wakeup path instead of the enable path that flushes pulled threads. RELEASE carries the same specific THREAD_NULL assertion and references sched_update_powered_cores_thread; DEVELOPMENT references that thread and calls waitq_wakeup64_thread. Both donors have reciprocal client slots."
+    },
+    {
+      "original": "0xfffffe000ac24ef4",
+      "native_symbol": "_thread_set_allocation_name",
+      "clients": {
+        "com.apple.iokit.IOGPUFamily": 1
+      },
+      "review_run": "wsl-b20add1b",
+      "reference_original": "0xfffffe000ad94e9c",
+      "original_sha256": "15e9c81465efac6623f23e50ec9ccfe028aa75f4b8d009b2ad9962c2639727a8",
+      "original_size": 84,
+      "evidence": "All three bodies read the old pointer at +192 in the per-thread object and return it. The input replaces the old value only when either value is null. RELEASE and phone share the same two authenticated object reads; DEVELOPMENT obtains the current thread by call and implements the same update and return."
+    },
+    {
+      "original": "0xfffffe000aca4eb0",
+      "native_symbol": "_vm_map_page_size",
+      "clients": {
+        "com.apple.iokit.IOGPUFamily": 1
+      },
+      "review_run": "wsl-b20add1b",
+      "reference_original": "0xfffffe000ae14d08",
+      "original_sha256": "5fb51dd740f43c93bdf2a80fe754b033423025c869862799b89c4b5b92f72325",
+      "original_size": 32,
+      "evidence": "All three return one shifted left by the map page-shift field; a null map selects the build default. The donor uses 14 as that default; both source builds read PAGE_SHIFT_CONST. This matches the page-size API at the RELEASE location between vm_map_exec and vm_map_region_recurse_64."
+    },
+    {
+      "original": "0xfffffe000b3490e8",
+      "native_symbol": "__ZN18IOMemoryDescriptor26ktraceEmitPhysicalSegmentsEv",
+      "clients": {
+        "com.apple.iokit.IOSurface": 1
+      },
+      "review_run": "wsl-b20add1b",
+      "reference_original": "0xfffffe000b4b6724",
+      "original_sha256": "02beac2ec510582b9f6ad4d7c6047340aed2a4e980218eff4230206a0873fd18",
+      "original_size": 308,
+      "evidence": "The IOSurface target and RELEASE both check kdebug_debugid_enabled with trace ID 0x05410004, use constant 0xe00002c2, and perform the descriptor virtual call at byte slot 160 with the same threshold of two. DEVELOPMENT has the named method and emits kernel_debug records."
+    },
+    {
+      "original": "0xfffffe000b35cc34",
+      "native_symbol": "_IOCPURunPlatformQuiesceActions",
+      "clients": {
+        "com.apple.driver.AppleARMPlatform": 1
+      },
+      "review_run": "wsl-24A446-review40",
+      "reference_original": "0xfffffe000b4ca260",
+      "original_sha256": "7ce51979cf7b6bfb386cb7bd64fec2135b407fa3991f1d799dfef7707f203ed9",
+      "original_size": 136,
+      "evidence": "IOPlatformActionsInitialize identifies the six queue heads by initializing them at 16-byte intervals and installing the six action names. This phone routine walks queue base + 32, slot 2 (kQueueQuiesce in IOPlatformActions.cpp). The RELEASE named routine selects the same offset within gActionQueues; the phone sleep path also selects this queue before ml_arm_sleep."
+    },
+    {
+      "original": "0xfffffe000b35ccbc",
+      "native_symbol": "_IOCPURunPlatformActiveActions",
+      "clients": {
+        "com.apple.driver.AppleARMPlatform": 1
+      },
+      "review_run": "wsl-24A446-review40",
+      "reference_original": "0xfffffe000b4ca2e8",
+      "original_sha256": "954abd7b6a49c4f516a4bd42a4b664d80ac08533e68a5ae117c00c828b15771b",
+      "original_size": 136,
+      "evidence": "The six-queue initialization and the named action keys anchor the phone array independently of function order. This routine walks queue base + 48, slot 3 (kQueueActive); the named RELEASE routine walks gActionQueues + 48. Distinct from slot 2 used by the similar quiesce loop."
+    },
+    {
+      "original": "0xfffffe000ad56edc",
+      "native_symbol": "_ml_stack_remaining",
+      "clients": {
+        "com.apple.iokit.IOCryptoAcceleratorFamily": 1
+      },
+      "review_run": "wsl-24A446-review40",
+      "reference_original": "0xfffffe000aec5fe0",
+      "original_sha256": "70c01cf568a210d3abd5353036159dfac4da5df7290c552ff007139d1bec104c",
+      "original_size": 72,
+      "evidence": "In the phone and named source builds this function compares the local stack address with the current CPU interrupt-stack bounds, selects the corresponding stack base and returns the byte distance to the local. The IOCryptoAcceleratorFamily call subtracts the result from a local stack address. The phone also handles a thread-stack layout case not present in the fuxi build."
+    },
+    {
+      "original": "0xfffffe000b35cba4",
+      "native_symbol": "__ZN24IOCPUInterruptControllerC1Ev",
+      "clients": {
+        "com.apple.driver.AppleARMPlatform": 1
+      },
+      "review_run": "wsl-24A446-review40",
+      "reference_original": "0xfffffe000b4ca1d0",
+      "original_sha256": "95e9257d78441a07eff881e5b92b07de00dea78245bf31a6bb57a0707ba95330",
+      "original_size": 72,
+      "evidence": "AppleARMPlatform calls IOCPUInterruptController::operator new(184) followed by this constructor on the returned complete object and retains the resulting pointer. This selects C1 over the equal-shaped C2 base constructor. The phone body installs the named class vtable and uses its metaclass; both source builds register this class with the same size of 184 bytes."
+    },
+    {
+      "original": "0xfffffe000abe3ffc",
+      "native_symbol": "_processor_info",
+      "clients": {
+        "com.apple.driver.AppleARMWatchdogTimer": 1
+      },
+      "review_run": "wsl-24A446-review40",
+      "reference_original": "0xfffffe000ad53f60",
+      "original_sha256": "8a374e60dca1da44b52145d188fe7ad54c6a6f0cb78709cb8fa6f6b156f21fda",
+      "original_size": 832,
+      "evidence": "AppleARMWatchdogTimer selects PROCESSOR_BASIC_INFO (1) with host, output and count pointers in x2-x4. The phone and both named source implementations handle the five-word basic record with CPU type and subtype at offsets 0 and 4. The donor handles an additional flavor; only flavor 1 was observed from the selected watchdog client."
+    },
+    {
+      "original": "0xfffffe000b0b9460",
+      "native_symbol": "_launch_constraint_data_get_launch_type",
+      "clients": {
+        "com.apple.driver.AppleMobileFileIntegrity": 1
+      },
+      "review_run": "wsl-24A446-amfi-getter",
+      "reference_original": "0xfffffe000b2281a4",
+      "original_size": 12,
+      "original_sha256": "461f0cd8c82fda303d244bd2e7d866dfa0a3a0e88e4e29eeaa32547988cb1a92",
+      "evidence": "The reciprocal AMFI client slot identifies the reviewed 24A446 iPad getter. The entire leaf is byte-identical in the iPhone, iPad, DEVELOPMENT and RELEASE images and returns a single byte from its argument without modifying state. All three phone-to-source maps place it immediately after the same four functions ending in cs_get_cdhash. This agrees with the launch_type accessor in bsd/kern/kern_cs.c."
+    },
+    {
+      "original": "0xfffffe000b1314cc",
+      "original_size": 240,
+      "original_sha256": "90f996280e41aa87699301d1f3ec55700f9bb7ba2231401a73a23913bd4f9df6",
+      "native_symbol": "_code_signing_configuration",
+      "clients": {
+        "com.apple.driver.AppleMobileFileIntegrity": 1,
+        "com.apple.security.AppleImage4": 1,
+        "com.apple.security.Image4": 1
+      },
+      "reference_original": "0xfffffe000b2a0178",
+      "review_run": "fuxi-v57ap-monitor-abi",
+      "evidence": "Reciprocal 24A446 iPad match to the reviewed native query. The AppleImage4 import was measured on fuxi. AppleImage4 and Image4 request a nullable 32-bit monitor output; AMFI requests both 32-bit outputs and directly reads the documented CSM-enabled bit. In a QEMU ABI harness the unmodified fuxi getter returns NONE and config 0x7c000000 with the recorded boot arguments, including consistent nullable outputs on the cached path. Platform values reflect native capabilities. Full boot and enforcement have not been tested with this binding."
     }
   ],
   "data": [
@@ -2761,6 +2956,16 @@
       "native_object_check": {
         "zero_int": true
       }
+    },
+    {
+      "original": "0xfffffe000b73bce8",
+      "native_symbol": "_kext_assertions_enable",
+      "clients": {
+        "com.apple.iokit.IOHIDFamily": 1
+      },
+      "review_run": "wsl-24A446-hid-assert",
+      "reference_original": "0xfffffe000b8b3ce8",
+      "evidence": "IOHIDDevice::mapElementsToInterfaces loads this 32-bit global through its GOT. A nonzero flag and null container take the branch to a trap with a __DATA_CONST,__assert record naming IOHIDDevice.cpp and the expression container. This matches assert(container) and the XNU KEXT mach_assert_enabled() definition. The object is debugger_current_op + 0x34 in the donor and the named RELEASE build. DEVELOPMENT has a unique named definition in its own layout."
     }
   ]
 }

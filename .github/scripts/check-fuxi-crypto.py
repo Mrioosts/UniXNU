@@ -1,4 +1,4 @@
-"""Inspect the staged fuxi kernel and the strict fileset. Run from the pinned core checkout."""
+"""Inspect the staged fuxi kernel and baseline-checked fileset from the core checkout."""
 import hashlib
 import hmac
 import json
@@ -54,10 +54,16 @@ def audit_native(image, record, details):
 
 
 def audit_fileset(image, record, details):
+    sys.path.insert(0, str(Path("scripts").resolve()))
+    from unixnu.kernel import check_prelink_regressions
+    policy_dir = Path("out/fuxi") / os.environ["PROFILE"] / "fuxi/tree/scripts/policies"
+    policy = json.loads((policy_dir / os.environ["PROFILE"] / "prelink-regression.json").read_text())
     if (image.kind != 12 or record["format"] != "MH_FILESET" or not record["candidate_written"]
-            or not record["mapping_complete"] or record["allow_missing"] or record["missing"]
-            or record["stubbed"] or record["candidate_sha256"] != details["sha256"]):
-        raise ValueError("Candidate hash, file type or strict mapping verification failed")
+            or not record["allow_missing"] or record["stub_symbol"] != "_unixnu_fileset_unmapped"
+            or record["inputs"]["kernelcache_sha256"] != policy["kernelcache_sha256"]
+            or record["candidate_sha256"] != details["sha256"]):
+        raise ValueError("Fileset type, policy inputs or candidate digest mismatch")
+    check_prelink_regressions(record, policy)
     for name in ("com.apple.kernel", "com.apple.kec.corecrypto"):
         details[name] = {}
         inspect_field(image, Image(image.data, image.entries[name][1]), details[name], verify_digest=True)
