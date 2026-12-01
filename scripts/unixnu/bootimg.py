@@ -77,7 +77,7 @@ def compile_in_place_shim(uefi, shim_relpath, base, size, image_bytes, firmware,
     obj, elf, binary = scratch / 'shim.o', scratch / 'shim.elf', scratch / 'shim.bin'
     run([clang, '--target=aarch64-none-elf', '-c', f'-DFD_BASE={base}', f'-DFD_SIZE={size}',
          f'-DIMAGE_BYTES={image_bytes}', f'-DFD_CHECKSUM={checksum}', source, '-o', obj], capture=True)
-    run([lld, '-Ttext=0', '--entry=_Head', '--build-id=none', obj, '-o', elf], capture=True)
+    run([lld, '--image-base=0', '-Ttext=0', '--entry=_Head', '--build-id=none', obj, '-o', elf], capture=True)
     run([objcopy, '-j', '.text', '-O', 'binary', elf, binary], capture=True)
     shim = binary.read_bytes()
     if len(shim) != 4096 or shim[56:60] != b'ARM\x64' or struct.unpack_from('<3Q', shim, 8) != (0, image_bytes, 10):
