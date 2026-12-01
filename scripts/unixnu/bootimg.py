@@ -61,10 +61,32 @@ def patch_dtb(dtb, nodes, scratch):
     return work.read_bytes()
 
 
+def compile_in_place_shim(uefi, shim_relpath, base, size, image_bytes, firmware, scratch):
+    clang = shutil.which('clang') or shutil.which('clang-18') or tool('clang', 'install clang')
+    lld = shutil.which('ld.lld') or shutil.which('ld.lld-18') or tool('ld.lld', 'brew install lld')
+    objcopy = shutil.which('llvm-objcopy') or shutil.which('llvm-objcopy-18') or tool('llvm-objcopy', 'brew install llvm')
+    source = uefi / shim_relpath
+    if not source.is_file():
+        raise Error(f'{source} missing: configured [bootimg] shim not found')
+    checksum = 0x811c9dc5
+    for byte in firmware:
+        checksum = ((checksum ^ byte) * 0x01000193) & 0xffffffff
+    obj, elf, binary = scratch / 'shim.o', scratch / 'shim.elf', scratch / 'shim.bin'
+    run([clang, '--target=aarch64-none-elf', '-c', f'-DFD_BASE={base}', f'-DFD_SIZE={size}',
+         f'-DIMAGE_BYTES={image_bytes}', f'-DFD_CHECKSUM={checksum}', source, '-o', obj], capture=True)
+    run([lld, '-Ttext=0', '--entry=_Head', '--build-id=none', obj, '-o', elf], capture=True)
+    run([objcopy, '-j', '.text', '-O', 'binary', elf, binary], capture=True)
+    shim = binary.read_bytes()
+    if len(shim) != 4096 or shim[56:60] != b'ARM\x64' or struct.unpack_from('<3Q', shim, 8) != (0, image_bytes, 10):
+        raise Error('the in-place ARM64 image header does not match the expected layout')
+    return shim
+
+
 def settings(ctx, uefi):
     fw = ctx.board.get('firmware', {})
     config = load_toml(uefi / 'Resources/Configs' / f'{fw["config"]}.toml') if fw.get('config') else {}
     values = dict(DEFAULTS)
+    values.update(config.get('boot_image_kernel', {}))
     values.update(config.get('boot_image', {}))
     values.update(ctx.board.get('bootimg', {}).get('image', {}))
     fd = config.get('uefi_fd', {})
@@ -74,14 +96,20 @@ def settings(ctx, uefi):
 def build(ctx, uefi, fd, dtb, ramdisk=None, output=None):
     log('bootimg')
     image, base, size, requires_header, config = settings(ctx, uefi)
-    template = ctx.board.get('bootimg', {}).get('template')
+    bootimg_cfg = ctx.board.get('bootimg', {})
+    template = bootimg_cfg.get('template')
+    in_place = bool(config.get('boot_shim', {}).get('in_place'))
+    payload_mode = str(bootimg_cfg.get('payload', 'ramdisk')).lower()
+    if payload_mode not in ('ramdisk', 'image'):
+        raise Error(f'unsupported [bootimg] payload mode: {payload_mode}')
+    append_dtb = bool(image.get('append_dtb', True))
     mkbootimg = uefi / 'Resources/Scripts/mkbootimg.py'
     if not mkbootimg.is_file():
         raise Error(f'{mkbootimg} missing: --uefi must be a Mu-Silicium checkout')
     if not fd or not Path(fd).is_file():
         raise Error(f'firmware volume not found: {fd}; run ./unixnu build firmware --uefi {uefi}')
-    # A qualified template supplies its own validated appended device tree.
-    if not template and (not dtb or not Path(dtb).is_file()):
+    # A qualified template or append_dtb=false image does not require an appended device tree.
+    if not template and append_dtb and (not dtb or not Path(dtb).is_file()):
         raise Error(f'device tree (--dtb) not found: {dtb}')
     firmware = Path(fd).read_bytes()
     if base is None or size is None:
@@ -93,26 +121,6 @@ def build(ctx, uefi, fd, dtb, ramdisk=None, output=None):
     compatibility = {}
     with tempfile.TemporaryDirectory(prefix='unixnu-bootimg-') as scratch_name:
         scratch = Path(scratch_name)
-        if template:
-            shim, firmware, tree, template_image, compatibility = boot_template.prepare(ctx, template, firmware)
-            image.update(template_image)
-            log('bootimg: using qualified firmware transport with the current DarwinBoot loader')
-        else:
-            shim = compile_shim(uefi, base, size, requires_header, scratch)
-            tree = patch_dtb(Path(dtb).read_bytes(), ctx.board.get('bootimg', {}).get('dtb_node', []), scratch)
-            if tree[:4] != b'\xd0\x0d\xfe\xed' or struct.unpack_from('>I', tree, 4)[0] != len(tree):
-                raise Error('invalid compiled device tree')
-        combined = shim + firmware
-        # [bootimg.image] kernel_compression selects the kernel encoding. The
-        # default keeps the gzip convention; "none" writes the uncompressed
-        # BootShim and firmware blob, which is useful when a vendor ABL is
-        # suspected of mishandling the compressed stream.
-        compression = str(image.get('kernel_compression', 'gzip')).lower()
-        if compression not in ('gzip', 'none'):
-            raise Error(f'unsupported kernel_compression: {compression}')
-        kernel = (gzip.compress(combined, mtime=0) if compression == 'gzip' else combined) + tree
-        kernel_path = scratch / (('Image.gz-dtb' if compression == 'gzip' else 'Image-dtb'))
-        kernel_path.write_bytes(kernel)
         if ramdisk:
             ramdisk_path = Path(ramdisk)
             if not ramdisk_path.is_file():
@@ -131,17 +139,52 @@ def build(ctx, uefi, fd, dtb, ramdisk=None, output=None):
         maximum = image.get('ramdisk_max_bytes')
         if maximum and ramdisk_path.stat().st_size > maximum:
             raise Error(f'encoded ramdisk exceeds the board limit of {maximum} bytes')
+        inline_payload = b''
+        if payload_mode == 'image':
+            inline_payload = ramdisk_path.read_bytes()
+            ramdisk_path = scratch / 'ramdisk.empty'
+            ramdisk_path.write_bytes(b'')
+        if template:
+            shim, firmware, tree, template_image, compatibility = boot_template.prepare(ctx, template, firmware)
+            image.update(template_image)
+            log('bootimg: using qualified firmware transport with the current DarwinBoot loader')
+        else:
+            if in_place:
+                shim_rel = bootimg_cfg.get('shim', 'BootShim/InPlace.S')
+                shim = compile_in_place_shim(uefi, shim_rel, base, size, 4096 + size + len(inline_payload), firmware, scratch)
+            else:
+                shim = compile_shim(uefi, base, size, requires_header, scratch)
+            if append_dtb:
+                tree = patch_dtb(Path(dtb).read_bytes(), bootimg_cfg.get('dtb_node', []), scratch)
+                if tree[:4] != b'\xd0\x0d\xfe\xed' or struct.unpack_from('>I', tree, 4)[0] != len(tree):
+                    raise Error('invalid compiled device tree')
+            else:
+                tree = b''
+        combined = shim + firmware + inline_payload
+        # [bootimg.image] kernel_compression selects the kernel encoding. The
+        # default keeps the gzip convention; "none" writes the uncompressed
+        # BootShim and firmware blob, which is useful when a vendor ABL is
+        # suspected of mishandling the compressed stream.
+        compression = str(image.get('kernel_compression', 'gzip')).lower()
+        if compression not in ('gzip', 'none'):
+            raise Error(f'unsupported kernel_compression: {compression}')
+        kernel = (gzip.compress(combined, mtime=0) if compression == 'gzip' else combined) + tree
+        kernel_path = scratch / (('Image.gz-dtb' if compression == 'gzip' else 'Image-dtb'))
+        kernel_path.write_bytes(kernel)
         candidate = scratch / 'boot.img'
         command = ['python3', mkbootimg, '--kernel', kernel_path, '--ramdisk', ramdisk_path, '-o', candidate]
-        for key in MKBOOTIMG_FLAGS:
+        flags = ('header_version', 'os_version', 'os_patch_level', 'cmdline') if image.get('header_version', 0) >= 3 else MKBOOTIMG_FLAGS
+        for key in flags:
             if key in image:
                 command += [f'--{key}', str(image[key])]
         run(command, capture=True)
-        limit = ctx.board.get('bootimg', {}).get('max_image_bytes')
+        limit = bootimg_cfg.get('max_image_bytes')
         if limit is not None and (not isinstance(limit, int) or limit <= 0 or candidate.stat().st_size > limit):
             raise Error(f'boot image is {candidate.stat().st_size} bytes, exceeding the qualified limit {limit}')
         report = verify(candidate, combined, tree, ramdisk_path, image, compression)
-        report.update(ramdisk_encoding=encoding, ramdisk_decoded_bytes=decoded_size)
+        report.update(ramdisk_encoding=encoding, ramdisk_decoded_bytes=decoded_size, payload_mode=payload_mode)
+        if payload_mode == 'image':
+            report.update(inline_payload_bytes=len(inline_payload), inline_payload_pa=hex(base + size))
         # Publish only the fully verified image; a failed repack leaves the previous image intact.
         with tempfile.NamedTemporaryFile(prefix='.boot-', dir=out.parent, delete=False) as handle:
             pending = Path(handle.name)
@@ -151,7 +194,7 @@ def build(ctx, uefi, fd, dtb, ramdisk=None, output=None):
         finally:
             pending.unlink(missing_ok=True)
     report.update(image_sha256=sha256_file(out), image_bytes=out.stat().st_size, fd_sha256=sha256_file(fd),
-                  dtb_sha256=hashlib.sha256(tree).hexdigest(), shim_bytes=len(shim), hardware_tested=False,
+                  dtb_sha256=hashlib.sha256(tree).hexdigest() if tree else None, shim_bytes=len(shim), hardware_tested=False,
                   compatibility=compatibility, selected_fd_sha256=hashlib.sha256(firmware).hexdigest())
     (out.parent / 'boot.json').write_text(json.dumps(report, indent=2) + '\n')
     log(f'bootimg: {out} ({out.stat().st_size} bytes)')
