@@ -7,6 +7,7 @@ The result is verified by unpacking it again; the output is deterministic.
 import gzip
 import hashlib
 import json
+import os
 import shutil
 import struct
 import tempfile
@@ -16,7 +17,7 @@ from pathlib import Path
 from . import boot_template
 from .config import load_toml
 from . import ramdisk as ramdisk_codec
-from .util import Error, log, run, sha256_file, tool
+from .util import EXTRA_BIN, Error, log, run, sha256_file, tool
 
 DEFAULTS = {'header_version': 0, 'base': 0, 'kernel_offset': 0x8000, 'tags_offset': 0x1e00000, 'pagesize': 4096}
 MKBOOTIMG_FLAGS = ('base', 'kernel_offset', 'tags_offset', 'pagesize', 'header_version', 'os_version',
@@ -62,9 +63,11 @@ def patch_dtb(dtb, nodes, scratch):
 
 
 def compile_in_place_shim(uefi, shim_relpath, base, size, image_bytes, firmware, scratch):
-    clang = shutil.which('clang') or shutil.which('clang-18') or tool('clang', 'install clang')
-    lld = shutil.which('ld.lld') or shutil.which('ld.lld-18') or tool('ld.lld', 'brew install lld')
-    objcopy = shutil.which('llvm-objcopy') or shutil.which('llvm-objcopy-18') or tool('llvm-objcopy', 'brew install llvm')
+    # Prefer Homebrew LLVM over macOS /usr/bin/clang (Apple Clang does not emit ELF for aarch64-none-elf).
+    extra = os.pathsep.join(EXTRA_BIN)
+    clang = shutil.which('clang', path=extra) or shutil.which('clang') or shutil.which('clang-18') or tool('clang', 'brew install llvm')
+    lld = shutil.which('ld.lld', path=extra) or shutil.which('ld.lld') or shutil.which('ld.lld-18') or tool('ld.lld', 'brew install lld')
+    objcopy = shutil.which('llvm-objcopy', path=extra) or shutil.which('llvm-objcopy') or shutil.which('llvm-objcopy-18') or tool('llvm-objcopy', 'brew install llvm')
     source = uefi / shim_relpath
     if not source.is_file():
         raise Error(f'{source} missing: configured [bootimg] shim not found')
