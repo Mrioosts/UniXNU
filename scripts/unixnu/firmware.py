@@ -69,14 +69,22 @@ def build(ctx, modules, uefi, edk2, target='DEBUG'):
             path = uefi / patch
             run(['git', '-C', edk2, 'apply', '--check', path])
             run(['git', '-C', edk2, 'apply', path])
-            applied.append(path)
+            applied.append((edk2, path))
+        # Board patches for the shared DarwinBoot driver checkout: applied for the build, always reverted.
+        if fw.get('darwinboot_patches'):
+            darwinboot = (ctx.tree / 'drivers/DarwinBoot').resolve()
+            for patch in fw['darwinboot_patches']:
+                path = Path(patch) if Path(patch).is_absolute() else ctx.device / patch
+                run(['git', '-C', darwinboot, 'apply', '--check', path])
+                run(['git', '-C', darwinboot, 'apply', path])
+                applied.append((darwinboot, path))
         command = ['build', '-p', fw['dsc'], '-a', 'AARCH64', '-b', target, '-t', 'CLANGPDB', '-n', str(ctx.jobs)]
         for key, value in defines.items():
             command += ['-D', f'{key}={value}']
         run(command, cwd=uefi, env=env, log_file=ctx.logs / 'firmware.log')
     finally:
-        for path in reversed(applied):
-            git(edk2, 'apply', '--reverse', str(path))
+        for repo, path in reversed(applied):
+            git(repo, 'apply', '--reverse', str(path))
     fd = fd_path(ctx, uefi, target)
     if not fd.is_file() or fd.stat().st_size != size:
         raise Error(f'{fd} missing or not {size:#x} bytes')

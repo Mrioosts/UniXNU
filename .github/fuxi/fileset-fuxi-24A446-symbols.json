@@ -1932,6 +1932,28 @@
       "reference_original": "0xfffffe000b2a0178",
       "review_run": "fuxi-v57ap-monitor-abi",
       "evidence": "Reciprocal 24A446 iPad match to the reviewed native query. The AppleImage4 import was measured on fuxi. AppleImage4 and Image4 request a nullable 32-bit monitor output; AMFI requests both 32-bit outputs and directly reads the documented CSM-enabled bit. In a QEMU ABI harness the unmodified fuxi getter returns NONE and config 0x7c000000 with the recorded boot arguments, including consistent nullable outputs on the cached path. Platform values reflect native capabilities. Full boot and enforcement have not been tested with this binding."
+    },
+    {
+      "original": "0xfffffe000b131688",
+      "original_size": 80,
+      "original_sha256": "a3f530d39af28ef4ea1cd11e4dc94ecf28d2737e5dc9c7125214308264b30e93",
+      "native_symbol": "_enable_developer_mode",
+      "clients": {
+        "com.apple.driver.AppleMobileFileIntegrity": 1
+      },
+      "review_run": "fuxi-v57ap-developer-mode",
+      "evidence": "Adjacent in com.apple.kernel between _disable_code_signing_feature (0xfffffe000b1315bc) and _developer_mode_state (0xfffffe000b131728), imported by AppleMobileFileIntegrity at __auth_got+0x460 (called at +0x8794 in the developer-mode enable path). The original function submits TXM op 0x1f with state=1; native _enable_developer_mode calls _xnu_toggle_developer_mode(1) to update *_developer_mode_enabled. Verified on Xiaomi 13 (fuxi) hardware: AMFI completes developer-mode initialization and boot advances to IOKitBSDInit.cpp:1001 root device mount."
+    },
+    {
+      "original": "0xfffffe000b1316d8",
+      "original_size": 80,
+      "original_sha256": "4e99366350e62ef486e85d8d17359dfdec7df6c65f63c7743d649d4f75780a08",
+      "native_symbol": "_disable_developer_mode",
+      "clients": {
+        "com.apple.driver.AppleMobileFileIntegrity": 1
+      },
+      "review_run": "fuxi-v57ap-developer-mode",
+      "evidence": "Adjacent in com.apple.kernel between _enable_developer_mode (0xfffffe000b131688) and _developer_mode_state (0xfffffe000b131728), imported by AppleMobileFileIntegrity at __auth_got+0x458 (called in the developer-mode disable paths). The original function submits TXM op 0x1f with state=0; native _disable_developer_mode calls _xnu_toggle_developer_mode(0) to clear *_developer_mode_enabled."
     }
   ],
   "data": [
