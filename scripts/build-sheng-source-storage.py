@@ -16,6 +16,7 @@ from unixnu.util import tool
 import shutil
 import struct
 import subprocess
+import tomllib
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -72,7 +73,7 @@ def main():
     parser.add_argument('--check-inputs', action='store_true', help='Validate policy and source inputs without compiling')
     args = parser.parse_args()
     tree = args.tree.resolve()
-    device = (args.device or tree).resolve()
+    device = Path(args.device or os.environ.get('UNIXNU_DEVICE') or tree).resolve()
     storage = (args.storage_source or tree / 'refer/IOStorageFamily').resolve()
     # The OS profile names the root images ([root]); kernel.py passes them in the environment.
     build_id = os.environ.get('UNIXNU_IPSW_BUILD')
@@ -87,19 +88,49 @@ def main():
             parser.error(f'no policy directory for {build_id}: pass --policy-dir or ship scripts/policies/*{build_id}')
         policies = shipped[0]
     policies = policies.resolve()
-    # The resolved build tree links the device package as kits/sheng, while an
-    # explicit device repository keeps package/ and drivers/ side by side.
+    # The resolved build tree links the device package as kits/<kit>, while an explicit
+    # device repository keeps package/ and drivers/ side by side. Resolve the board's own
+    # kit from board.toml instead of assuming kits/sheng.
     package_dirs = [device / 'package']
-    if device != tree:
-        package_dirs += [device / 'kits/sheng', tree / 'kits/sheng']
-    else:
-        package_dirs += [tree / 'kits/sheng']
+    kit = None
+    for board_file in (device / 'board.toml', tree / 'board.toml'):
+        if board_file.is_file():
+            try:
+                kit = tomllib.loads(board_file.read_text()).get('board', {}).get('kit')
+            except (OSError, tomllib.TOMLDecodeError):
+                kit = None
+            if kit:
+                break
+    kits = ['sheng'] if kit is None else ([kit] if kit == 'sheng' else [kit, 'sheng'])
+    for name in kits:
+        package_dirs.append(tree / 'kits' / name)
+        if device != tree:
+            package_dirs.append(device / 'kits' / name)
+
+    def usable_dir(path):
+        try:
+            return path.is_dir()
+        except OSError:
+            return False
+
+    for parent in (tree / 'kits', device / 'kits'):
+        if usable_dir(parent):
+            try:
+                entries = sorted(parent.iterdir())
+            except OSError:
+                entries = []
+            for entry in entries:
+                if entry not in package_dirs and usable_dir(entry):
+                    package_dirs.append(entry)
 
     def device_source(relative, *extra):
-        for directory in list(extra) + package_dirs + [device, tree]:
+        for directory in list(extra) + package_dirs + [device, tree, ROOT]:
             candidate = directory / relative
-            if candidate.is_file():
-                return candidate
+            try:
+                if candidate.is_file():
+                    return candidate
+            except OSError:
+                continue
         parser.error(f'{relative} not found under the device or build tree')
     if os.environ.get('UNIXNU_XNU_ARCH', 'arm64e') != 'arm64e':
         parser.error('This adapter requires an arm64e iPadOS profile')
@@ -187,8 +218,10 @@ OSDefineOperatorMethods(IOBlockStorageDevice)
     # BSD sources (sys/proc.h, the system calls) take kern_exec's flags.
     bsd = json.loads((obj / 'bsd/DEVELOPMENT/kern_exec.o.json').read_text().strip().rstrip(','))
     bsd_sources = {'BootWatchdogPolicy.c', 'BootDiagExport.c', 'WifiFirmware.c', 'BluetoothFirmware.c'}
-    includes = ['-I', str(out / 'headers/include'), '-I', str(ROOT / 'kits/VerifiedRoot/include'),
-                '-I', str(ROOT / 'drivers/VirtioMmioBlock'), '-I', str(tree / '.cache/xnu-work/osfmk')]
+    verified_root_dir = tree / 'kits/VerifiedRoot' if (tree / 'kits/VerifiedRoot/include').is_dir() else ROOT / 'kits/VerifiedRoot'
+    virtio_block_dir = tree / 'drivers/VirtioMmioBlock' if (tree / 'drivers/VirtioMmioBlock').is_dir() else ROOT / 'drivers/VirtioMmioBlock'
+    includes = ['-I', str(out / 'headers/include'), '-I', str(verified_root_dir / 'include'),
+                '-I', str(virtio_block_dir), '-I', str(tree / '.cache/xnu-work/osfmk')]
     flags = ['-DNATIVE_UFS_SOURCE_API=1', '-DNATIVE_VERIFIED_BLOCK=1',
              '-DNATIVE_VERIFIED_BLOCK_MULTI_POLICY=1', '-DNATIVE_VERIFIED_POLICY_HANDOFF=1']
     if os.environ.get('UNIXNU_XNU_TARGET') == 'macosx':
@@ -201,11 +234,13 @@ OSDefineOperatorMethods(IOBlockStorageDevice)
                        '#include <TargetConditionals.h>\n#undef TARGET_OS_OSX\n#define TARGET_OS_OSX 1\n')
         flags += ['-include', str(osx)]
     # The RAM disk carries the Data seed; like NativeUfs its class registers with the source storage classes.
-    sources = [base, device / 'drivers/ShengUfs/NativeUfs.cpp', ROOT / 'drivers/RamBlock/NativeRamBlock.cpp',
+    ufs_source = device_source('drivers/ShengUfs/NativeUfs.cpp', device, tree)
+    ram_source = device_source('drivers/RamBlock/NativeRamBlock.cpp', tree, ROOT)
+    sources = [base, ufs_source, ram_source,
                device_source('SourceStorage.cpp'), device_source('SourceRootPolicies.cpp'),
                device_source('SourceRootBinding.cpp'), device_source('BootLog.c'), boot_log_defaults, device_source('BootReset.c'),
-               ROOT / 'kits/VerifiedRoot/src/verified_root.c',
-               ROOT / 'kits/VerifiedRoot/adapters/xnu_crypto.c', anchor]
+               verified_root_dir / 'src/verified_root.c',
+               verified_root_dir / 'adapters/xnu_crypto.c', anchor]
     if int(os.environ['UNIXNU_IOS_VERSION'].split('.')[0]) >= 27:
         # The source path does not run BootProgress's process worker. Reuse its
         # native capture code in a separate worker owned by the UFS log.
@@ -242,7 +277,7 @@ OSDefineOperatorMethods(IOBlockStorageDevice)
         (out / (source.stem + '.command.json')).write_text(json.dumps(command, indent=2) + '\n')
         (out / (source.stem + '.log')).write_text(result.stdout)
         if result.returncode:
-            raise SystemExit(result.stdout[-6000:])
+            raise SystemExit(' '.join(command) + '\n' + result.stdout)
         target.check_object(output.read_bytes(), source.name)
         if source.name in ('IOBlockStorageDevice.cpp', 'NativeUfs.cpp', 'NativeRamBlock.cpp'):
             late = output.with_suffix('.late.o')
