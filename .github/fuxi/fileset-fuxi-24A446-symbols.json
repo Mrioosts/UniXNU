@@ -1954,6 +1954,251 @@
       },
       "review_run": "fuxi-v57ap-developer-mode",
       "evidence": "Adjacent in com.apple.kernel between _enable_developer_mode (0xfffffe000b131688) and _developer_mode_state (0xfffffe000b131728), imported by AppleMobileFileIntegrity at __auth_got+0x458 (called in the developer-mode disable paths). The original function submits TXM op 0x1f with state=0; native _disable_developer_mode calls _xnu_toggle_developer_mode(0) to clear *_developer_mode_enabled."
+    },
+    {
+      "original": "0xfffffe000ac914d8",
+      "original_size": 144,
+      "original_sha256": "1cf4a49bb7f326e8fe5674cc91cee8be5ca748776959478cdf981c611b6af1c3",
+      "native_symbol": "_vm_kernel_addrhide",
+      "clients": {
+        "com.apple.iokit.IOGPUFamily": 1,
+        "com.apple.iokit.IOSurface": 1
+      },
+      "review_run": "fuxi-v57ap-launchd-stubs",
+      "evidence": "Between _vm_kernel_addrhash and _vm_kernel_addrperm_external; strips PAC bits and applies slid/permuted address hiding."
+    },
+    {
+      "original": "0xfffffe000ade775c",
+      "original_size": 80,
+      "original_sha256": "68dfedd112dd6a6adc310f308af5b8b11fa0ec6913391442550351ee3e5bf761",
+      "native_symbol": "_vfs_context_iopolicy_unassigned_0x8000",
+      "clients": {
+        "com.apple.filesystems.apfs": 1
+      },
+      "review_run": "fuxi-v57ap-launchd-stubs",
+      "evidence": "Between _vfs_context_ignores_content_protection and _vfs_context_get_special_port; Darwin 26 KPI testing p_vfs_iopolicy bit 0x8000."
+    },
+    {
+      "original": "0xfffffe000b0b8118",
+      "original_size": 44,
+      "original_sha256": "27af5a91eea6ca97fe28e565647e8bdd6554df4be3de7ddd7c9b87b64897b1cc",
+      "native_symbol": "_csblob_get_trust_level",
+      "clients": {
+        "com.apple.driver.AppleMobileFileIntegrity": 1
+      },
+      "review_run": "fuxi-v57ap-launchd-stubs",
+      "evidence": "Exact SHA-256 match with reviewed J820AP 24A446 _csblob_get_trust_level between _csblob_get_auxiliary_info and _csblob_get_code_directory."
+    },
+    {
+      "original": "0xfffffe000b130598",
+      "original_size": 128,
+      "original_sha256": "b8cff8e7ab9b98cdef4fdfcd04c0001ec93046a2e9f6205a9320c6dc44a80df4",
+      "native_symbol": "_check_trust_cache_runtime_for_uuid",
+      "clients": {
+        "com.apple.driver.AppleMobileFileIntegrity": 1
+      },
+      "review_run": "fuxi-v57ap-launchd-stubs",
+      "evidence": "Exact SHA-256 match with reviewed J820AP 24A446 _check_trust_cache_runtime_for_uuid between _trust_cache_runtime_init and _unload_trust_cache."
+    },
+    {
+      "original": "0xfffffe000b130ca4",
+      "original_size": 184,
+      "original_sha256": "709b3f0539a61459b8e7d8674b4fce043852d85b9524aa56dac0a9156700e68d",
+      "native_symbol": "_query_trust_cache_with_length",
+      "clients": {
+        "com.apple.driver.AppleMobileFileIntegrity": 1
+      },
+      "review_run": "fuxi-v57ap-launchd-stubs",
+      "evidence": "First of 4 query_trust_cache functions between _load_legacy_trust_cache and _load_static_trust_cache; 184 B, moves x3 (4th arg token) to x19; hit by AMFI at 0xfffffff009229668 during launchd exec."
+    },
+    {
+      "original": "0xfffffe000b130e18",
+      "original_size": 128,
+      "original_sha256": "dd57c18cb54f461d4c8a69314d9c46ad0df91e0598b8d89ca913ed1488a8d188",
+      "native_symbol": "_query_trust_cache_for_rem_with_length",
+      "clients": {
+        "com.apple.driver.AppleMobileFileIntegrity": 1
+      },
+      "review_run": "fuxi-v57ap-launchd-stubs",
+      "evidence": "Third of 4 query_trust_cache functions between _load_legacy_trust_cache and _load_static_trust_cache; 128 B, moves x2 (3rd arg rem_perms) to x19, TXM op 0xf."
+    },
+    {
+      "original": "0xfffffe000b131744",
+      "original_size": 68,
+      "original_sha256": "8c9688ecf4f8932e7cfc64086e8a1827096bd3f62c57e3651c14e0511d17ae28",
+      "native_symbol": "_research_mode_state",
+      "clients": {
+        "com.apple.security.sandbox": 1
+      },
+      "review_run": "fuxi-v57ap-launchd-stubs",
+      "evidence": "Immediately after _developer_mode_state; 68 B, reads research-mode boot state and byte +1552."
+    },
+    {
+      "original": "0xfffffe000b131788",
+      "original_size": 68,
+      "original_sha256": "9fc04c87c5dd82ce33a5ac3e7b9a6f6621ca069d51604355a33e7528f904d41a",
+      "native_symbol": "_extended_research_mode_state",
+      "clients": {
+        "com.apple.driver.AppleMobileFileIntegrity": 1,
+        "com.apple.security.sandbox": 1
+      },
+      "review_run": "fuxi-v57ap-launchd-stubs",
+      "evidence": "Immediately after _research_mode_state and before _restricted_execution_mode_enable; 68 B, reads research-mode boot state and byte +1553."
+    },
+    {
+      "original": "0xfffffe000b1317cc",
+      "original_size": 64,
+      "original_sha256": "d86db2ac2413609aad06eb2a7d0c6a21a2a2d87cd4f48fd87962a9af23c25d7d",
+      "native_symbol": "_restricted_execution_mode_enable",
+      "clients": {
+        "com.apple.driver.AppleMobileFileIntegrity": 1
+      },
+      "review_run": "fuxi-v57ap-launchd-stubs",
+      "evidence": "Exact SHA-256 match with reviewed J820AP 24A446 _restricted_execution_mode_enable."
+    },
+    {
+      "original": "0xfffffe000b13180c",
+      "original_size": 44,
+      "original_sha256": "c13feca8d497f6791a7e342aab7e9a22e48052cd15fcf53c7877794a08106317",
+      "native_symbol": "_restricted_execution_mode_state",
+      "clients": {
+        "com.apple.driver.AppleMobileFileIntegrity": 1,
+        "com.apple.security.sandbox": 1
+      },
+      "review_run": "fuxi-v57ap-launchd-stubs",
+      "evidence": "Immediately between _restricted_execution_mode_enable and _update_csm_device_state; 44 B, returns 0x2e/0x35/0."
+    },
+    {
+      "original": "0xfffffe000b131838",
+      "original_size": 72,
+      "original_sha256": "19ceae774bd7f6bb43dadcd6df5a6c442ddaca07affafea6ae5ef412a89bb076",
+      "native_symbol": "_update_csm_device_state",
+      "clients": {
+        "com.apple.driver.AppleMobileFileIntegrity": 1
+      },
+      "review_run": "fuxi-v57ap-launchd-stubs",
+      "evidence": "Exact SHA-256 match with reviewed J820AP 24A446 _update_csm_device_state."
+    },
+    {
+      "original": "0xfffffe000b131880",
+      "original_size": 100,
+      "original_sha256": "22156c2d69617308043e06a9303c8ea53c974bc64c090291fbe0069bc973f988",
+      "native_symbol": "_complete_security_boot_mode",
+      "clients": {
+        "com.apple.driver.AppleMobileFileIntegrity": 1
+      },
+      "review_run": "fuxi-v57ap-launchd-stubs",
+      "evidence": "Immediately between _update_csm_device_state and _garbage_collect_provisioning_profiles; 100 B, TXM op 0x9."
+    },
+    {
+      "original": "0xfffffe000b1318e4",
+      "original_size": 8,
+      "original_sha256": "224d4df0836ae187285a713f6eab38d506f106d5205135a58ab1548d5684fce9",
+      "native_symbol": "_garbage_collect_provisioning_profiles",
+      "clients": {
+        "com.apple.driver.AppleMobileFileIntegrity": 1
+      },
+      "review_run": "fuxi-v57ap-launchd-stubs",
+      "evidence": "Exact SHA-256 match with reviewed J820AP 24A446 _garbage_collect_provisioning_profiles."
+    },
+    {
+      "original": "0xfffffe000b13200c",
+      "original_size": 12,
+      "original_sha256": "a200afd7dc7bedd1e4e1b16a1755ea0fa72de19c43c7015d99e4b3003cdbebcf",
+      "native_symbol": "_set_compilation_service_cdhash_ext",
+      "clients": {
+        "com.apple.driver.AppleMobileFileIntegrity": 1
+      },
+      "review_run": "fuxi-v57ap-launchd-stubs",
+      "evidence": "12 B Darwin 26 KPI thunk loading cdhash length from [x0, #64] before branching to _xnu_set_compilation_service_cdhash."
+    },
+    {
+      "original": "0xfffffe000b13208c",
+      "original_size": 12,
+      "original_sha256": "844932f3bbca321042451da73a2ee7c5826734a61812da23d8da9dd1019fc799",
+      "native_symbol": "_match_compilation_service_cdhash_ext",
+      "clients": {
+        "com.apple.driver.AppleMobileFileIntegrity": 1
+      },
+      "review_run": "fuxi-v57ap-launchd-stubs",
+      "evidence": "12 B Darwin 26 KPI thunk loading cdhash length from [x0, #64] before branching to _xnu_match_compilation_service_cdhash."
+    },
+    {
+      "original": "0xfffffe000b132098",
+      "original_size": 76,
+      "original_sha256": "7dd7839a24880ee45caf3e53ae3ee80bce90031855cb5423c8f2abb61d826731",
+      "native_symbol": "_set_local_signing_public_key",
+      "clients": {
+        "com.apple.driver.AppleMobileFileIntegrity": 1
+      },
+      "review_run": "fuxi-v57ap-launchd-stubs",
+      "evidence": "Exact SHA-256 match with reviewed J820AP 24A446 _set_local_signing_public_key."
+    },
+    {
+      "original": "0xfffffe000b1320e4",
+      "original_size": 84,
+      "original_sha256": "5edc804c650bbfb8af4c580f3ffe9afb983c7c87dd3282718902fe949e687b5e",
+      "native_symbol": "_get_local_signing_public_key",
+      "clients": {
+        "com.apple.driver.AppleMobileFileIntegrity": 1
+      },
+      "review_run": "fuxi-v57ap-launchd-stubs",
+      "evidence": "Exact SHA-256 match with reviewed J820AP 24A446 _get_local_signing_public_key."
+    },
+    {
+      "original": "0xfffffe000b132138",
+      "original_size": 80,
+      "original_sha256": "092cfe1bc3066d4a919d9eb3f96f09ae6a7e449850f55652d82d40dd5c0a87f6",
+      "native_symbol": "_unrestrict_local_signing_cdhash_ext",
+      "clients": {
+        "com.apple.driver.AppleMobileFileIntegrity": 1
+      },
+      "review_run": "fuxi-v57ap-launchd-stubs",
+      "evidence": "Exact SHA-256 match with reviewed J820AP 24A446 _unrestrict_local_signing_cdhash_ext."
+    },
+    {
+      "original": "0xfffffe000b132220",
+      "original_size": 240,
+      "original_sha256": "72b0cf90b21a5c41f986a70188729ab9ef9ddaa49ca252fa460b4fd03620902c",
+      "native_symbol": "_csm_resolve_os_entitlements_from_proc",
+      "clients": {
+        "com.apple.driver.AppleMobileFileIntegrity": 1
+      },
+      "review_run": "fuxi-v57ap-launchd-stubs",
+      "evidence": "240 B in kern_codesigning.c source order after _unrestrict_local_signing_cdhash_ext; matches J820AP _csm_resolve_os_entitlements_from_proc."
+    },
+    {
+      "original": "0xfffffe000b153d00",
+      "original_size": 152,
+      "original_sha256": "affb989a66fb91f9f01a121f5554984be1add298d6ab537b0ed71dd5e55bd34e",
+      "native_symbol": "_csblob_register_profile",
+      "clients": {
+        "com.apple.driver.AppleMobileFileIntegrity": 1
+      },
+      "review_run": "fuxi-v57ap-launchd-stubs",
+      "evidence": "152 B between _csblob_get_der_entitlements and _ubc_info_init_internal; matches J820AP _csblob_register_profile."
+    },
+    {
+      "original": "0xfffffe000b4344e4",
+      "original_size": 56,
+      "original_sha256": "bc3d8a3426c3a6a61ce80bc2a0d701d1c5b09edc70fb667a5795f9b4313a2efc",
+      "native_symbol": "_pmap_claim_reserved_ppl_page",
+      "clients": {
+        "com.apple.kec.corecrypto": 1
+      },
+      "review_run": "fuxi-v57ap-launchd-stubs",
+      "evidence": "56 B after _pmap_ce_free_acceleration_buffer; panic format for unsupported PPL page claim."
+    },
+    {
+      "original": "0xfffffe000b43451c",
+      "original_size": 56,
+      "original_sha256": "19a88cc718db62b00ce930e38a7960a79b99fd0b5ec5888110ebf1e2c1bfac69",
+      "native_symbol": "_pmap_free_reserved_ppl_page",
+      "clients": {
+        "com.apple.kec.corecrypto": 1
+      },
+      "review_run": "fuxi-v57ap-launchd-stubs",
+      "evidence": "56 B immediately after _pmap_claim_reserved_ppl_page; panic format for unsupported PPL page free."
     }
   ],
   "data": [
