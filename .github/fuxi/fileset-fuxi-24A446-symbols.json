@@ -3234,5 +3234,12 @@
       "reference_original": "0xfffffe000b8b3ce8",
       "evidence": "IOHIDDevice::mapElementsToInterfaces loads this 32-bit global through its GOT. A nonzero flag and null container take the branch to a trap with a __DATA_CONST,__assert record naming IOHIDDevice.cpp and the expression container. This matches assert(container) and the XNU KEXT mach_assert_enabled() definition. The object is debugger_current_op + 0x34 in the donor and the named RELEASE build. DEVELOPMENT has a unique named definition in its own layout."
     }
+  ],
+  "sites": [
+    {
+      "site": "0xfffffe000812db68",
+      "native_symbol": "_unixnu_kernel_stack_shift",
+      "evidence": "V57AP 24A446 AppleMobileFileIntegrity's only GOT slot for PAGE_SHIFT_CONST (file offset 0x1129b68, raw 0x10000000decac8 -> 0xfffffe0007df0ac8). Its only reader in AMFI __text is the CoreEntitlements DER iterator stack check at 0xfffffe000923fcc0..0xfffffe000923fce4 (sp & ((1 << *slot) - 1) < 0x80 branches to error exit). With 4 KiB PAGE_SHIFT_CONST (12), AMFI panicked with \"AMFI: failed to create OSDictionary copy: 14\" @OSEntitlements.cpp:863 immediately after launchd Early boot complete on Xiaomi 13. Binding this slot to _unixnu_kernel_stack_shift (15, 32 KiB stack allocation alignment) resolved the panic on hardware and reached backboardd frame presentation."
+    }
   ]
 }
