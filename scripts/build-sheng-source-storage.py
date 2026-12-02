@@ -83,10 +83,18 @@ def main():
     if not args.policy_dir and not policies.is_dir():
         # A clean checkout ships the signed headers in the assembled tree (scripts/policies, copied
         # from the device repository); the full block tables stay a local input of the userdata image.
-        shipped = sorted(tree.glob(f'scripts/policies/*{build_id}'))
-        if len(shipped) != 1:
-            parser.error(f'no policy directory for {build_id}: pass --policy-dir or ship scripts/policies/*{build_id}')
-        policies = shipped[0]
+        os_profile_env = os.environ.get('UNIXNU_OS_PROFILE')
+        os_profile = Path(os_profile_env).parent.name if os_profile_env else None
+        exact = [p for p in (device / 'scripts/policies' / os_profile, tree / 'scripts/policies' / os_profile)
+                 if (p / 'OS/trusted-key.bin').is_file()] if os_profile else []
+        if exact:
+            policies = exact[0]
+        else:
+            shipped = sorted(p for p in tree.glob(f'scripts/policies/*{build_id}*')
+                             if (p / 'OS/trusted-key.bin').is_file())
+            if len(shipped) != 1:
+                parser.error(f'no policy directory for {build_id}: pass --policy-dir or ship scripts/policies/*{build_id}*')
+            policies = shipped[0]
     policies = policies.resolve()
     # The resolved build tree links the device package as kits/<kit>, while an explicit
     # device repository keeps package/ and drivers/ side by side. Resolve the board's own
