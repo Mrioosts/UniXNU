@@ -127,6 +127,7 @@ for label, tc_insns, sname in [
     ('bl_ret', [enc_bl(base, base + 0x100), enc_mov_x(1, 0), enc_br(1)], '_tc_bl'),
     ('leaf_arg', [enc_br(0)], '_tc_leaf'),
     ('outlined', [enc_mov_x(0, 21), enc_br(8)], '_OUTLINED_FUNCTION_1'),
+    ('outlined_callee_saved', [enc_mov_x(0, 19), enc_mov_x(1, 20), enc_br(23)], '_OUTLINED_FUNCTION_38'),
 ]:
     buf, syms, secs = make_env(tc_insns, sym_name=sname)
     c = mod.rewrite_image_bytes(buf, syms, {1}, 0x1000, 0x3000, 0, 0, secs)
@@ -135,14 +136,17 @@ for label, tc_insns, sname in [
     assert a == {'preserved_jt': 0, 'rewritten_br': 1, 'rewritten_blr': 0}, (label, a)
 
 # 5. Fail-closed negatives
-for label, bad_insns in [
-    ('blr_x30', [enc_blr(30)]),
-    ('br_x30', [enc_br(30)]),
-    ('unclassified_br', [enc_nop(), enc_br(12)]),
-    ('adr_outside_sym', [enc_adr(9, base, base + 0x400), enc_ldrh_reg(10, 11, 8), enc_add_lsl(9, 9, 10, 2), enc_br(9)]),
-    ('clobbered_between_add_br', [enc_adr(9, base, base + 20), enc_ldrh_reg(10, 11, 8), enc_add_lsl(9, 9, 10, 2), enc_mov_x(9, 15), enc_br(9), enc_nop()]),
+for label, bad_insns, sname in [
+    ('blr_x30', [enc_blr(30)], '_rust_fn'),
+    ('br_x30', [enc_br(30)], '_rust_fn'),
+    ('unclassified_br', [enc_nop(), enc_br(12)], '_rust_fn'),
+    ('unclassified_br_callee_saved_non_outlined', [enc_nop(), enc_br(23)], '_rust_fn'),
+    ('outlined_br_x18', [enc_nop(), enc_br(18)], '_OUTLINED_FUNCTION_39'),
+    ('outlined_br_x29', [enc_nop(), enc_br(29)], '_OUTLINED_FUNCTION_40'),
+    ('adr_outside_sym', [enc_adr(9, base, base + 0x400), enc_ldrh_reg(10, 11, 8), enc_add_lsl(9, 9, 10, 2), enc_br(9)], '_rust_fn'),
+    ('clobbered_between_add_br', [enc_adr(9, base, base + 20), enc_ldrh_reg(10, 11, 8), enc_add_lsl(9, 9, 10, 2), enc_mov_x(9, 15), enc_br(9), enc_nop()], '_rust_fn'),
 ]:
-    buf, syms, secs = make_env(bad_insns)
+    buf, syms, secs = make_env(bad_insns, sym_name=sname)
     try:
         mod.rewrite_image_bytes(buf, syms, {1}, 0x1000, 0x3000, 0, 0, secs)
         raise AssertionError(f'Expected fail-closed error for {label}')
